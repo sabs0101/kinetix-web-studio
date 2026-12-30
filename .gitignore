@@ -1,0 +1,14 @@
+# Runtime data (don't commit real client enquiries)
+data/
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

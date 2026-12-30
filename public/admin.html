@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Enquiries Inbox — Kinetix® Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080b;
+      --surface: #11141d;
+      --surface-2: #171b26;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f2ec;
+      --muted: #98a0b0;
+      --accent: #c6ff3d;
+      --danger: #ff6b6b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      min-height: 100vh;
+      padding: 32px 20px 64px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .mark {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--accent);
+      color: #07080b; font-family: "Space Grotesk", sans-serif; font-weight: 700;
+      display: grid; place-items: center;
+    }
+    h1 { font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; }
+    .subtitle { color: var(--muted); font-size: 0.88rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      text-decoration: none; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-accent { background: var(--accent); color: #07080b; border-color: var(--accent); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .stat-card small { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .stat-card strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 2rem; margin-top: 6px; }
+    .stat-card.highlight strong { color: var(--accent); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .toolbar input, .toolbar select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .toolbar input { flex: 1; min-width: 240px; }
+    .toolbar input:focus, .toolbar select:focus { border-color: var(--accent); }
+
+    .list { display: grid; gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .lead-name { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; }
+    .lead-meta { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem;
+      background: var(--surface-2); border: 1px solid var(--border); color: #dbe0ea;
+    }
+    .pill a { color: var(--accent); text-decoration: none; }
+    .msg {
+      background: #0a0c12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      color: #dbe0ea;
+      font-size: 0.93rem;
+      white-space: pre-wrap;
+    }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .status-sel {
+      background: #0a0c12; border: 1px solid var(--border); color: var(--text);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; cursor: pointer;
+    }
+    .btn-del {
+      background: transparent; border: 1px solid rgba(255, 107, 107, 0.35);
+      color: var(--danger); border-radius: 999px; padding: 6px 14px; font-size: 0.8rem; cursor: pointer;
+    }
+    .btn-del:hover { background: rgba(255, 107, 107, 0.14); }
+    .empty {
+      text-align: center; padding: 64px 20px; color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 18px;
+    }
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <a href="/" class="brand">
+          <span class="mark">K</span>
+          <div>
+            <h1>Client Enquiries Inbox</h1>
+            <p class="subtitle">All leads submitted from your Kinetix Studio website</p>
+          </div>
+        </a>
+      </div>
+      <div class="actions">
+        <a href="/" class="btn">← View Website</a>
+        <button class="btn" id="refreshBtn">↻ Refresh</button>
+        <a href="/api/enquiries/export.csv" class="btn btn-accent">↓ Export CSV</a>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card highlight"><small>Total Enquiries</small><strong id="statTotal">0</strong></div>
+      <div class="stat-card"><small>New</small><strong id="statNew">0</strong></div>
+      <div class="stat-card"><small>Contacted</small><strong id="statContacted">0</strong></div>
+      <div class="stat-card"><small>Proposal Sent</small><strong id="statProposal">0</strong></div>
+    </section>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search by name, phone, email, company, or service..." />
+      <select id="statusFilter">
+        <option value="ALL">All Statuses</option>
+        <option value="New">New</option>
+        <option value="Contacted">Contacted</option>
+        <option value="Proposal Sent">Proposal Sent</option>
+        <option value="Closed">Closed</option>
+      </select>
+    </div>
+
+    <main class="list" id="enquiryList"></main>
+  </div>
+
+  <script>
+    const listEl = document.getElementById("enquiryList");
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const refreshBtn = document.getElementById("refreshBtn");
+    let allRecords = [];
+
+    const esc = (s) =>
+      String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    function updateStats() {
+      document.getElementById("statTotal").textContent = allRecords.length;
+      document.getElementById("statNew").textContent = allRecords.filter((r) => r.status === "New").length;
+      document.getElementById("statContacted").textContent = allRecords.filter((r) => r.status === "Contacted").length;
+      document.getElementById("statProposal").textContent = allRecords.filter((r) => r.status === "Proposal Sent").length;
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const st = statusFilter.value;
+      const filtered = allRecords.filter((r) => {
+        if (st !== "ALL" && r.status !== st) return false;
+        if (!q) return true;
+        return [r.id, r.name, r.phone, r.email, r.company, r.service, r.message]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty">No enquiries match your view yet. Submit a test enquiry on the main website to see it appear here instantly!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(
+          (r) => `
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <div class="lead-name">${esc(r.name)} ${r.company ? `<span style="color:var(--muted);font-weight:400;">— ${esc(r.company)}</span>` : ""}</div>
+              <div class="lead-meta">#${esc(r.id)} • ${esc(r.created_at)}</div>
+            </div>
+            <select class="status-sel" data-id="${esc(r.id)}">
+              ${["New", "Contacted", "Proposal Sent", "Closed"]
+                .map((s) => `<option value="${s}" ${r.status === s ? "selected" : ""}>${s}</option>`)
+                .join("")}
+            </select>
+          </div>
+          <div class="pill-row">
+            <span class="pill">📞 <a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></span>
+            <span class="pill">✉️ <a href="mailto:${esc(r.email)}">${esc(r.email)}</a></span>
+            <span class="pill">🛠 ${esc(r.service)}</span>
+            <span class="pill">💰 ${esc(r.budget)}</span>
+            <span class="pill">⏱ ${esc(r.timeline)}</span>
+          </div>
+          <div class="msg">${esc(r.message)}</div>
+          <div class="card-foot">
+            <span class="lead-meta">Saved in data/enquiries.json &amp; data/enquiries.csv</span>
+            <button class="btn-del" data-del="${esc(r.id)}">Delete</button>
+          </div>
+        </article>`
+        )
+        .join("");
+
+      listEl.querySelectorAll(".status-sel").forEach((sel) => {
+        sel.addEventListener("change", async () => {
+          const id = sel.dataset.id;
+          const res = await fetch(`/api/enquiries/${encodeURIComponent(id)}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: sel.value }),
+          });
+          if (res.ok) {
+            const target = allRecords.find((r) => r.id === id);
+            if (target) target.status = sel.value;
+            updateStats();
+          }
+        });
+      });
+
+      listEl.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.del;
+          if (!confirm(`Delete enquiry #${id}?`)) return;
+          const res = await fetch(`/api/enquiries/${encodeURIComponent(id)}`, { method: "DELETE" });
+          if (res.ok) {
+            allRecords = allRecords.filter((r) => r.id !== id);
+            updateStats();
+            render();
+          }
+        });
+      });
+    }
+
+    async function load() {
+      const res = await fetch("/api/enquiries");
+      const data = await res.json();
+      allRecords = data.enquiries || [];
+      updateStats();
+      render();
+    }
+
+    searchInput.addEventListener("input", render);
+    statusFilter.addEventListener("change", render);
+    refreshBtn.addEventListener("click", load);
+    load();
+  </script>
+</body>
+</html>
