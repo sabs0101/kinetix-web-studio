@@ -1,0 +1,31 @@
+name: Sync with upstream repository
+
+on:
+  schedule:
+    # Runs daily at 00:00 UTC (05:30 IST)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    # Only run on forks so this safely skips on the author's upstream repository
+    if: github.event.repository.fork == true && github.repository != 'sabs0101/kinetix-web-studio'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Sync main with upstream
+        env:
+          UPSTREAM_URL: https://github.com/sabs0101/kinetix-web-studio.git
+        run: |
+          chmod +x scripts/sync-upstream.sh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ./scripts/sync-upstream.sh

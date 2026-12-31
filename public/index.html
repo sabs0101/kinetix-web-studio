@@ -3,46 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kinetix® — Bespoke Websites & Digital Experiences</title>
-  <meta name="description" content="Freelance web design and development studio crafting high-converting, animated websites for ambitious brands and founders." />
+  <title>Kinetix — Independent Web Design &amp; Engineering Studio</title>
+  <meta name="description" content="Independent web design and engineering studio crafting fast, restrained, high-converting websites with bespoke visual direction." />
+  <meta name="theme-color" content="#f5f2eb" />
+  <meta property="og:title" content="Kinetix — Independent Web Design &amp; Engineering Studio" />
+  <meta property="og:description" content="Websites built with restraint, speed, and conviction. Hand-crafted frontend engineering paired with clean enquiry workflows." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kinetix — Independent Web Design &amp; Engineering Studio" />
+  <meta name="twitter:description" content="Independent web design &amp; engineering studio crafting calm, high-converting digital flagships." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151412'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f5f2eb'%3EK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Scroll Progress Bar -->
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- Ambient Background Layers -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-orb orb-1" aria-hidden="true"></div>
-  <div class="bg-orb orb-2" aria-hidden="true"></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <a href="#top" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <span class="brand-mark">K</span>
-        <span class="brand-text">Kinetix<sup class="accent">.</sup></span>
+        <span>KINETIX</span><span class="brand-dot" aria-hidden="true">.</span>
       </a>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#services">Services</a>
-        <a href="#features">Features</a>
-        <a href="#process">Process</a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
         <a href="#work">Work</a>
+        <a href="#services">Capabilities</a>
+        <a href="#process">Process</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
+        <a href="#contact" class="btn btn-primary btn-sm mobile-nav-cta">Start a project</a>
       </nav>
 
       <div class="nav-actions">
         <a href="#contact" class="btn btn-primary btn-sm">
-          <span>Start a Project</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span>Start a project</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span>
         </button>
       </div>
@@ -50,855 +51,576 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow hero-anim" style="--hero-i: 0">
-            <span class="pulse-dot"></span>
-            <span>Available for Q1 2027 client builds</span>
-          </div>
-
+          <p class="hero-kicker hero-fade" style="--hi: 0">Independent Web Studio &mdash; Booking Q1 2027</p>
           <h1 class="hero-title">
-            <span class="line-mask"><span class="line-inner" style="--hero-i: 1">We craft websites</span></span>
-            <span class="line-mask"><span class="line-inner" style="--hero-i: 2">that <span class="accent">move</span> people</span></span>
-            <span class="line-mask"><span class="line-inner" style="--hero-i: 3">&amp; close deals.</span></span>
+            <span class="hero-line"><span class="hero-line-inner" style="--hi: 1">Websites built with</span></span>
+            <span class="hero-line"><span class="hero-line-inner" style="--hi: 2"><em>restraint,</em> speed &amp;</span></span>
+            <span class="hero-line"><span class="hero-line-inner" style="--hi: 3">conviction.</span></span>
           </h1>
-
-          <p class="hero-subtitle hero-anim" style="--hero-i: 4">
-            Kinetix is an independent web design &amp; engineering studio. We turn bold ideas into blazing-fast, scroll-choreographed websites built to convert visitors into paying clients.
+          <p class="hero-subtitle hero-fade" style="--hi: 4">
+            We design and hand-code fast, editorial websites and enquiry systems for founders, studios, and ambitious brands who refuse cookie-cutter templates.
           </p>
 
-          <div class="hero-ctas hero-anim" style="--hero-i: 5">
-            <a href="#contact" class="btn btn-primary btn-lg">
-              <span>Email or WhatsApp Us</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <div class="hero-ctas hero-fade" style="--hi: 5">
+            <a href="#contact" class="btn btn-primary btn-lg btn-magnetic">
+              <span>Start a project</span>
+              <span class="arrow-swap" aria-hidden="true">
+                <svg class="arrow-a" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg class="arrow-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
             </a>
-            <a href="#work" class="btn btn-ghost btn-lg">Explore Concept Gallery</a>
+            <a href="#work" class="text-link">View selected work &darr;</a>
+          </div>
+
+          <div class="hero-meta hero-fade" style="--hi: 6" aria-label="Studio facts">
+            <div class="meta-item">
+              <strong data-roll="100" data-suffix="%">100%</strong>
+              <span>Hand-written source code</span>
+            </div>
+            <div class="meta-item">
+              <strong>7&ndash;14d</strong>
+              <span>Typical launch window</span>
+            </div>
+            <div class="meta-item">
+              <strong>&lt; 24h</strong>
+              <span>Direct maker response</span>
+            </div>
           </div>
         </div>
 
-        <!-- Hero Interactive Preview Window -->
-        <div class="hero-visual hero-anim" style="--hero-i: 4">
-          <div class="browser-window float-slow">
-            <div class="browser-chrome">
-              <div class="chrome-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="chrome-url">kinetix.studio/craft-engine</div>
-              <div class="chrome-pill">DESIGN × CODE</div>
-            </div>
-            <div class="browser-body">
-              <div class="mini-hero-bar">
-                <span class="mini-badge">BESPOKE FRONTEND</span>
-                <span class="mini-status"><i class="dot-green"></i> Open for projects</span>
-              </div>
-              <div class="mini-headline">Next-gen digital storefronts built from zero.</div>
-              <div class="mini-cards">
-                <div class="mini-card mc-1">
-                  <span class="mc-label">Visual Craft</span>
-                  <strong class="mc-val accent">Custom</strong>
-                  <div class="mc-bars">
-                    <span style="height: 35%"></span>
-                    <span style="height: 55%"></span>
-                    <span style="height: 48%"></span>
-                    <span style="height: 74%"></span>
-                    <span style="height: 86%"></span>
-                    <span style="height: 100%" class="bar-accent"></span>
-                  </div>
-                </div>
-                <div class="mini-card mc-2">
-                  <span class="mc-label">Motion Feel</span>
-                  <strong class="mc-val">Fluid</strong>
-                  <div class="mc-meter"><div class="mc-meter-fill"></div></div>
-                  <span class="mc-foot">Sliding Window UX</span>
-                </div>
-              </div>
-              <div class="mini-code">
-                <span class="c-muted">Included in every build</span>
-                <span><b class="c-str">Design</b> • <b class="c-prop">Motion</b> • <b class="c-str">Responsive</b> • <b class="c-prop">Enquiry Inbox</b></span>
-              </div>
-            </div>
+        <figure class="hero-figure hero-reveal">
+          <div class="hero-media" id="heroMedia">
+            <img id="heroImg" src="assets/hero-studio.jpg" width="1280" height="960" alt="Minimal sunlit Kinetix design studio desk with laptop showing Swiss grid typography, espresso cup, and wireframe sketches" fetchpriority="high" />
           </div>
-
-          <div class="floating-chip chip-top">
-            <span class="chip-icon">⚡</span>
-            <div>
-              <strong>Zero Template Bloat</strong>
-              <small>100% custom-engineered</small>
-            </div>
-          </div>
-          <div class="floating-chip chip-bottom">
-            <span class="chip-icon">✦</span>
-            <div>
-              <strong>Direct Maker Support</strong>
-              <small>Email &amp; WhatsApp ready</small>
-            </div>
-          </div>
-        </div>
+          <figcaption class="hero-caption">
+            <span>Fig. 01 &mdash; Studio practice</span>
+            <span>Design &middot; Engineering &middot; Lead Systems</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Infinite Kinetic Marquee -->
-    <section class="marquee-section" aria-label="Capabilities ticker">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <span>Custom Web Design</span><span class="sep">✦</span>
-          <span>Sliding Animations</span><span class="sep">✦</span>
-          <span>E-Commerce Stores</span><span class="sep">✦</span>
-          <span>Landing Pages</span><span class="sep">✦</span>
-          <span>Full-Stack Web Apps</span><span class="sep">✦</span>
-          <span>SEO &amp; Speed Tuning</span><span class="sep">✦</span>
-          <span>UI/UX Systems</span><span class="sep">✦</span>
-          <span>Brand Identity</span><span class="sep">✦</span>
-        </div>
-        <div class="marquee-group" aria-hidden="true">
-          <span>Custom Web Design</span><span class="sep">✦</span>
-          <span>Sliding Animations</span><span class="sep">✦</span>
-          <span>E-Commerce Stores</span><span class="sep">✦</span>
-          <span>Landing Pages</span><span class="sep">✦</span>
-          <span>Full-Stack Web Apps</span><span class="sep">✦</span>
-          <span>SEO &amp; Speed Tuning</span><span class="sep">✦</span>
-          <span>UI/UX Systems</span><span class="sep">✦</span>
-          <span>Brand Identity</span><span class="sep">✦</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Sliding Window Deck (What We Do) -->
-    <section class="section" id="services">
+    <!-- Selected Work Gallery -->
+    <section class="section" id="work">
       <div class="container">
-        <div class="section-head slide-window" data-delay="0">
-          <span class="section-tag">01 / WHAT WE DO</span>
-          <h2 class="section-title">Five services, sliding into view <span class="accent">one by one.</span></h2>
-          <p class="section-desc">Step through our core capabilities — every window reveals how we design, animate, build, and launch your digital presence.</p>
-        </div>
-
-        <div class="window-deck-controls slide-window" data-delay="1">
-          <div class="deck-tabs" id="deckTabs" role="tablist" aria-label="Service windows">
-            <button class="deck-tab active" data-slide="0" role="tab" aria-selected="true"><span>01</span> Brand &amp; UI Design</button>
-            <button class="deck-tab" data-slide="1" role="tab" aria-selected="false"><span>02</span> Custom Development</button>
-            <button class="deck-tab" data-slide="2" role="tab" aria-selected="false"><span>03</span> Motion &amp; 3D UX</button>
-            <button class="deck-tab" data-slide="3" role="tab" aria-selected="false"><span>04</span> E-Commerce &amp; Stripe</button>
-            <button class="deck-tab" data-slide="4" role="tab" aria-selected="false"><span>05</span> SEO &amp; Growth Care</button>
-          </div>
-          <div class="deck-arrows">
-            <button class="icon-btn" id="deckPrev" aria-label="Previous service window">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <button class="icon-btn" id="deckNext" aria-label="Next service window">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="deck-viewport slide-window" data-delay="2">
-          <div class="deck-track" id="deckTrack">
-            <!-- Slide 1 -->
-            <article class="deck-slide">
-              <div class="slide-left">
-                <span class="slide-index">WINDOW 01 / 05</span>
-                <h3>Brand &amp; UI/UX Design</h3>
-                <p>Before writing a single line of code, we map out your buyer journey, visual voice, typography hierarchy, and interactive wireframes so every pixel earns its place.</p>
-                <ul class="check-list">
-                  <li>Conversion-focused layout architecture</li>
-                  <li>Bespoke dark &amp; light design systems</li>
-                  <li>Interactive Figma prototypes before build</li>
-                  <li>Mobile-first ergonomics on every breakpoint</li>
-                </ul>
-                <a href="#contact" class="btn btn-outline" data-preselect="Brand &amp; UI Design">Request UI Quote →</a>
-              </div>
-              <div class="slide-right">
-                <div class="mock-panel mock-design">
-                  <div class="swatch-row">
-                    <span class="swatch" style="background:#07080B"></span>
-                    <span class="swatch" style="background:#171B24"></span>
-                    <span class="swatch" style="background:#C6FF3D"></span>
-                    <span class="swatch" style="background:#F4F2EC"></span>
-                  </div>
-                  <div class="type-sample">Aa <span>Space Grotesk</span></div>
-                  <div class="wire-grid">
-                    <div class="wire-box w-full"></div>
-                    <div class="wire-box"></div>
-                    <div class="wire-box accent-border"></div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Slide 2 -->
-            <article class="deck-slide">
-              <div class="slide-left">
-                <span class="slide-index">WINDOW 02 / 05</span>
-                <h3>Custom Full-Stack Development</h3>
-                <p>Clean, maintainable, lightning-fast code tailored to your business. From sleek marketing sites to dashboards, booking portals, and client enquiry backends.</p>
-                <ul class="check-list">
-                  <li>Sub-second load times &amp; semantic HTML5</li>
-                  <li>Lead capture APIs, databases &amp; email alerts</li>
-                  <li>Admin dashboards to manage your content</li>
-                  <li>Clean Git handover with full documentation</li>
-                </ul>
-                <a href="#contact" class="btn btn-outline" data-preselect="Custom Website Development">Build With Us →</a>
-              </div>
-              <div class="slide-right">
-                <div class="mock-panel mock-stack-panel">
-                  <div class="code-head">DELIVERY ARCHITECTURE — READY</div>
-                  <div class="stack-row">
-                    <span>Frontend Interface</span>
-                    <strong class="accent">Custom Built</strong>
-                  </div>
-                  <div class="stack-row">
-                    <span>Enquiry Form &amp; API</span>
-                    <strong class="accent">Connected</strong>
-                  </div>
-                  <div class="stack-row">
-                    <span>Admin Leads Inbox</span>
-                    <strong class="accent">Included</strong>
-                  </div>
-                  <div class="stack-row">
-                    <span>Email &amp; WhatsApp Alerts</span>
-                    <strong class="accent">Active</strong>
-                  </div>
-                  <div class="api-badge">ALL SYSTEMS LIVE ✓</div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Slide 3 -->
-            <article class="deck-slide">
-              <div class="slide-left">
-                <span class="slide-index">WINDOW 03 / 05</span>
-                <h3>Signature Motion &amp; Sliding UX</h3>
-                <p>Static pages get forgotten. We choreograph GPU-accelerated sliding windows, scroll-linked reveals, magnetic CTAs, and micro-interactions that feel effortless.</p>
-                <ul class="check-list">
-                  <li>Sequential sliding shutter &amp; card reveals</li>
-                  <li>Scroll progress &amp; parallax depth layers</li>
-                  <li>Smooth 60fps transitions on desktop &amp; mobile</li>
-                  <li>Accessibility-friendly reduced motion support</li>
-                </ul>
-                <a href="#contact" class="btn btn-outline" data-preselect="Animated Portfolio / Showcase">Add Motion Magic →</a>
-              </div>
-              <div class="slide-right">
-                <div class="mock-panel mock-motion">
-                  <div class="motion-layer ml-1"><span>01</span></div>
-                  <div class="motion-layer ml-2"><span>02</span></div>
-                  <div class="motion-layer ml-3"><span>03</span></div>
-                  <div class="motion-caption">gpu-composited • 60fps</div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Slide 4 -->
-            <article class="deck-slide">
-              <div class="slide-left">
-                <span class="slide-index">WINDOW 04 / 05</span>
-                <h3>E-Commerce &amp; Payment Flows</h3>
-                <p>Turn browsers into buyers with frictionless product showcases, smart cart drawers, instant UPI/Stripe/Razorpay checkout integration, and order tracking.</p>
-                <ul class="check-list">
-                  <li>Custom storefronts without cookie-cutter themes</li>
-                  <li>Stripe, Razorpay &amp; PayPal checkout ready</li>
-                  <li>Coupon codes, inventory &amp; invoice emails</li>
-                  <li>Mobile-optimized one-tap checkout flow</li>
-                </ul>
-                <a href="#contact" class="btn btn-outline" data-preselect="E-Commerce Store">Launch Your Store →</a>
-              </div>
-              <div class="slide-right">
-                <div class="mock-panel mock-ecom">
-                  <div class="ecom-card">
-                    <div class="ecom-thumb"></div>
-                    <div class="ecom-meta">
-                      <strong>Minimal Desk Lamp</strong>
-                      <span class="accent">$129.00</span>
-                    </div>
-                  </div>
-                  <div class="ecom-btn">Checkout Secured ✓</div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Slide 5 -->
-            <article class="deck-slide">
-              <div class="slide-left">
-                <span class="slide-index">WINDOW 05 / 05</span>
-                <h3>SEO, Hosting &amp; Ongoing Care</h3>
-                <p>Launching is just day one. We configure technical SEO, analytics, domain SSL, edge hosting, and continuous updates so your website keeps ranking and earning.</p>
-                <ul class="check-list">
-                  <li>On-page SEO, OpenGraph &amp; sitemap setup</li>
-                  <li>SSL, CDN deployment &amp; uptime monitoring</li>
-                  <li>Monthly content edits &amp; speed audits</li>
-                  <li>Direct WhatsApp &amp; email priority support</li>
-                </ul>
-                <a href="#contact" class="btn btn-outline" data-preselect="Maintenance &amp; SEO">Explore Care Plans →</a>
-              </div>
-              <div class="slide-right">
-                <div class="mock-panel mock-seo">
-                  <div class="seo-score-ring">
-                    <div>
-                      <strong>99</strong>
-                      <small>SEO</small>
-                    </div>
-                  </div>
-                  <div class="seo-metrics">
-                    <span>Core Web Vitals: Pass</span>
-                    <span>SSL &amp; HTTPS: Active</span>
-                    <span>Mobile Friendly: 100%</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-        <div class="deck-progress">
-          <div class="deck-progress-bar" id="deckProgressBar"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sequential Sliding Window Features -->
-    <section class="section section-alt" id="features">
-      <div class="container">
-        <div class="section-head slide-window" data-delay="0">
-          <span class="section-tag">02 / WHY KINETIX</span>
-          <h2 class="section-title">Everything a modern business <span class="accent">needs to win online.</span></h2>
-          <p class="section-desc">We got tired of seeing great businesses trapped inside slow, copy-paste templates. So we started building every site like a custom digital flagship — one sliding window at a time.</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card slide-window glow-card" data-delay="0">
-            <div class="feat-top">
-              <span class="feat-num">01</span>
-              <div class="feat-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              </div>
-            </div>
-            <h3>No Sluggish Templates</h3>
-            <p>Most freelance sites sneak in heavy page-builders packed with junk scripts. We write lean, hand-crafted HTML, CSS, and JS so your page snaps open the moment someone taps your link.</p>
-          </article>
-
-          <article class="feature-card slide-window glow-card" data-delay="1">
-            <div class="feat-top">
-              <span class="feat-num">02</span>
-              <div class="feat-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-              </div>
-            </div>
-            <h3>Built for Thumbs &amp; Big Screens</h3>
-            <p>Your next client is probably scrolling your link from Instagram at midnight on a phone — then checking it again on a laptop at work. We obsess over both views so nothing ever looks cramped.</p>
-          </article>
-
-          <article class="feature-card slide-window glow-card" data-delay="2">
-            <div class="feat-top">
-              <span class="feat-num">03</span>
-              <div class="feat-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-              </div>
-            </div>
-            <h3>The 3-Second Scroll Hook</h3>
-            <p>People decide whether to stay or bounce in three seconds flat. Our sliding windows, shutter reveals, and subtle hover glows turn a normal scroll into a memorable story they actually finish reading.</p>
-          </article>
-
-          <article class="feature-card slide-window glow-card" data-delay="3">
-            <div class="feat-top">
-              <span class="feat-num">04</span>
-              <div class="feat-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </div>
-            </div>
-            <h3>Enquiry Vault Built Right In</h3>
-            <p>Pretty websites are useless if leads slip through the cracks. Every submission lands straight inside your private Admin Inbox and CSV sheet — with optional email alerts the second someone hits submit.</p>
-          </article>
-
-          <article class="feature-card slide-window glow-card" data-delay="4">
-            <div class="feat-top">
-              <span class="feat-num">05</span>
-              <div class="feat-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              </div>
-            </div>
-            <h3>Google-Friendly From Line One</h3>
-            <p>Instead of bolting on SEO as an expensive afterthought, we bake clean semantic tags, share previews, crisp heading hierarchy, and fast load patterns right into the foundation.</p>
-          </article>
-
-          <article class="feature-card slide-window glow-card" data-delay="5">
-            <div class="feat-top">
-              <span class="feat-num">06</span>
-              <div class="feat-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </div>
-            </div>
-            <h3>We Hand Over the Keys</h3>
-            <p>No shady monthly hostage fees. When we finish your build, every file, style, script, and backend route is 100% yours — plus we stick around via email &amp; WhatsApp for post-launch tweaks.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4-Step Process -->
-    <section class="section" id="process">
-      <div class="container">
-        <div class="section-head slide-window" data-delay="0">
-          <span class="section-tag">03 / HOW WE WORK</span>
-          <h2 class="section-title">From rough idea to <span class="accent">live website</span> in four chapters.</h2>
-          <p class="section-desc">No endless agency meetings or confusing jargon. Here’s the exact story of how your website goes from a WhatsApp message to the real internet.</p>
-        </div>
-
-        <div class="process-grid">
-          <div class="process-step slide-window" data-delay="0">
-            <span class="step-badge">CHAPTER 01</span>
-            <h3>The Brain Dump</h3>
-            <p>Drop your messy notes, voice ideas, or screenshots via email, WhatsApp, or our enquiry form. We turn that chaos into a crystal-clear site map and fixed quote.</p>
-            <div class="step-foot">Day 1–2 • Idea &amp; Scope</div>
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">01 / Selected Concepts</span>
+            <h2 class="section-title">Work designed to <span class="serif-italic">endure.</span></h2>
+            <p class="section-desc">Explore editorial concepts spanning fintech products, botanical commerce, architecture monographs, and urban mobility.</p>
           </div>
 
-          <div class="process-step slide-window" data-delay="1">
-            <span class="step-badge">CHAPTER 02</span>
-            <h3>The Vibe Check</h3>
-            <p>We sketch the color mood, typography, layout rhythm, and hero look first. You react honestly — “make it bolder”, “darker theme”, “bigger buttons” — until it clicks.</p>
-            <div class="step-foot">Day 3–6 • Design Direction</div>
-          </div>
-
-          <div class="process-step slide-window" data-delay="2">
-            <span class="step-badge">CHAPTER 03</span>
-            <h3>The Build Sprint</h3>
-            <p>Late-night code energy kicks in. We wire up the responsive layouts, choreograph the sliding windows, hook up your enquiry backend, and drop a private preview link.</p>
-            <div class="step-foot">Day 7–12 • Code &amp; Motion</div>
-          </div>
-
-          <div class="process-step slide-window" data-delay="3">
-            <span class="step-badge">CHAPTER 04</span>
-            <h3>Launch &amp; Handover</h3>
-            <p>We polish every pixel, connect your domain, test it on phones and desktops, hand over the full codebase, and celebrate while the first enquiries roll into your inbox.</p>
-            <div class="step-foot">Day 13–14 • Go Live</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Work Showcase -->
-    <section class="section section-alt" id="work">
-      <div class="container">
-        <div class="section-head-split">
-          <div class="section-head slide-window" data-delay="0">
-            <span class="section-tag">04 / CONCEPT GALLERY</span>
-            <h2 class="section-title">Styles &amp; builds we can <span class="accent">craft for you.</span></h2>
-          </div>
-          <div class="filter-pills slide-window" data-delay="1" id="workFilters">
-            <button class="filter-pill active" data-filter="all">All</button>
-            <button class="filter-pill" data-filter="saas">SaaS</button>
-            <button class="filter-pill" data-filter="ecommerce">E-Commerce</button>
-            <button class="filter-pill" data-filter="brand">Brand</button>
+          <div class="filter-bar" id="workFilters" role="group" aria-label="Filter projects">
+            <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
+            <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="saas" aria-pressed="false">Product</button>
+            <button type="button" class="filter-pill" data-filter="ecommerce" aria-pressed="false">Commerce</button>
+            <button type="button" class="filter-pill" data-filter="brand" aria-pressed="false">Brand</button>
           </div>
         </div>
 
         <div class="work-grid" id="workGrid">
-          <article class="work-card slide-window" data-category="saas" data-delay="0" data-project="novapay">
-            <div class="work-preview wp-lime">
-              <div class="wp-ui">
-                <span class="wp-tag">FINTECH SAAS</span>
-                <div class="wp-big">$2.4M</div>
-                <div class="wp-sub">Processed this quarter</div>
-                <div class="wp-line"></div>
-              </div>
-            </div>
-            <div class="work-info">
-              <div>
-                <h3>NovaPay Treasury</h3>
-                <p>Marketing site &amp; interactive pricing calculator</p>
-              </div>
-              <span class="work-arrow">↗</span>
-            </div>
-          </article>
+          <button type="button" class="work-card reveal tilt-card" data-category="saas" data-project="novapay">
+            <span class="work-media">
+              <span class="card-sheen" aria-hidden="true"></span>
+              <img src="assets/work-novapay.jpg" width="1280" height="960" decoding="async" alt="NovaPay Treasury concept displayed on a matte-black laptop resting on travertine limestone" />
+            </span>
+            <span class="work-caption">
+              <span class="work-left">
+                <span class="work-meta">01 &middot; Fintech Product</span>
+                <span class="work-title">NovaPay Treasury</span>
+                <span class="work-desc">Editorial reporting site &amp; interactive pricing calculator</span>
+              </span>
+              <span class="work-arrow-swap" aria-hidden="true">
+                <span class="wa-a">&nearr;</span>
+                <span class="wa-b">&nearr;</span>
+              </span>
+            </span>
+          </button>
 
-          <article class="work-card slide-window" data-category="ecommerce" data-delay="1" data-project="solskin">
-            <div class="work-preview wp-amber">
-              <div class="wp-ui">
-                <span class="wp-tag">DTC SKINCARE</span>
-                <div class="wp-big">SOLSKIN</div>
-                <div class="wp-sub">Minimal botanical storefront</div>
-                <div class="wp-line"></div>
-              </div>
-            </div>
-            <div class="work-info">
-              <div>
-                <h3>Solskin Botanicals</h3>
-                <p>Custom e-commerce with sliding cart drawer</p>
-              </div>
-              <span class="work-arrow">↗</span>
-            </div>
-          </article>
+          <button type="button" class="work-card reveal tilt-card" data-category="ecommerce" data-project="solskin">
+            <span class="work-media">
+              <span class="card-sheen" aria-hidden="true"></span>
+              <img src="assets/work-solskin.jpg" width="1280" height="960" decoding="async" alt="Solskin Botanicals frosted amber serum bottle beside a travertine arch in morning sunlight" />
+            </span>
+            <span class="work-caption">
+              <span class="work-left">
+                <span class="work-meta">02 &middot; DTC Commerce</span>
+                <span class="work-title">Solskin Botanicals</span>
+                <span class="work-desc">Calm apothecary storefront with slide-out bag</span>
+              </span>
+              <span class="work-arrow-swap" aria-hidden="true">
+                <span class="wa-a">&nearr;</span>
+                <span class="wa-b">&nearr;</span>
+              </span>
+            </span>
+          </button>
 
-          <article class="work-card slide-window" data-category="brand" data-delay="2" data-project="monolith">
-            <div class="work-preview wp-cyan">
-              <div class="wp-ui">
-                <span class="wp-tag">ARCHITECTURE</span>
-                <div class="wp-big">MNLTH</div>
-                <div class="wp-sub">Spatial portfolio &amp; inquiry flow</div>
-                <div class="wp-line"></div>
-              </div>
-            </div>
-            <div class="work-info">
-              <div>
-                <h3>Monolith Architects</h3>
-                <p>Editorial portfolio with smooth page reveals</p>
-              </div>
-              <span class="work-arrow">↗</span>
-            </div>
-          </article>
+          <button type="button" class="work-card reveal tilt-card" data-category="brand" data-project="monolith">
+            <span class="work-media">
+              <span class="card-sheen" aria-hidden="true"></span>
+              <img src="assets/work-monolith.jpg" width="1280" height="960" decoding="async" alt="Monolith Architects concrete and warm oak pavilion lit by diagonal sunlight" />
+            </span>
+            <span class="work-caption">
+              <span class="work-left">
+                <span class="work-meta">03 &middot; Architecture</span>
+                <span class="work-title">Monolith Architects</span>
+                <span class="work-desc">Quiet spatial portfolio &amp; direct enquiry flow</span>
+              </span>
+              <span class="work-arrow-swap" aria-hidden="true">
+                <span class="wa-a">&nearr;</span>
+                <span class="wa-b">&nearr;</span>
+              </span>
+            </span>
+          </button>
 
-          <article class="work-card slide-window" data-category="saas" data-delay="0" data-project="pulseai">
-            <div class="work-preview wp-violet">
-              <div class="wp-ui">
-                <span class="wp-tag">AI WORKSPACE</span>
-                <div class="wp-big">PulseOS</div>
-                <div class="wp-sub">Product launch &amp; waitlist portal</div>
-                <div class="wp-line"></div>
-              </div>
-            </div>
-            <div class="work-info">
-              <div>
-                <h3>PulseOS Analytics</h3>
-                <p>Waitlist launchpad &amp; animated feature tour</p>
-              </div>
-              <span class="work-arrow">↗</span>
-            </div>
-          </article>
+          <button type="button" class="work-card reveal tilt-card" data-category="saas" data-project="pulseai">
+            <span class="work-media">
+              <span class="card-sheen" aria-hidden="true"></span>
+              <img src="assets/work-pulseos.jpg" width="1280" height="960" decoding="async" alt="PulseOS Analytics monochrome interface on a brushed aluminum desktop monitor" />
+            </span>
+            <span class="work-caption">
+              <span class="work-left">
+                <span class="work-meta">04 &middot; Software Launch</span>
+                <span class="work-title">PulseOS Analytics</span>
+                <span class="work-desc">Minimal launch site &amp; structured waitlist intake</span>
+              </span>
+              <span class="work-arrow-swap" aria-hidden="true">
+                <span class="wa-a">&nearr;</span>
+                <span class="wa-b">&nearr;</span>
+              </span>
+            </span>
+          </button>
 
-          <article class="work-card slide-window" data-category="ecommerce" data-delay="1" data-project="kuro">
-            <div class="work-preview wp-rose">
-              <div class="wp-ui">
-                <span class="wp-tag">COFFEE ROASTERS</span>
-                <div class="wp-big">KURO</div>
-                <div class="wp-sub">Subscription club storefront</div>
-                <div class="wp-line"></div>
-              </div>
-            </div>
-            <div class="work-info">
-              <div>
-                <h3>Kuro Roastery</h3>
-                <p>Direct-to-consumer coffee subscription site</p>
-              </div>
-              <span class="work-arrow">↗</span>
-            </div>
-          </article>
+          <button type="button" class="work-card reveal tilt-card" data-category="ecommerce" data-project="kuro">
+            <span class="work-media">
+              <span class="card-sheen" aria-hidden="true"></span>
+              <img src="assets/work-kuro.jpg" width="1280" height="960" decoding="async" alt="Kuro Roastery pour-over coffee ceremony with matte black kettle and ceramic dripper" />
+            </span>
+            <span class="work-caption">
+              <span class="work-left">
+                <span class="work-meta">05 &middot; Specialty Coffee</span>
+                <span class="work-title">Kuro Roastery</span>
+                <span class="work-desc">Roast notes catalog &amp; subscription club storefront</span>
+              </span>
+              <span class="work-arrow-swap" aria-hidden="true">
+                <span class="wa-a">&nearr;</span>
+                <span class="wa-b">&nearr;</span>
+              </span>
+            </span>
+          </button>
 
-          <article class="work-card slide-window" data-category="brand" data-delay="2" data-project="veloce">
-            <div class="work-preview wp-emerald">
-              <div class="wp-ui">
-                <span class="wp-tag">EV MOBILITY</span>
-                <div class="wp-big">Veloce</div>
-                <div class="wp-sub">Interactive bike showcase &amp; booking</div>
-                <div class="wp-line"></div>
-              </div>
-            </div>
-            <div class="work-info">
-              <div>
-                <h3>Veloce Mobility</h3>
-                <p>Test-ride booking funnel &amp; spec explorer</p>
-              </div>
-              <span class="work-arrow">↗</span>
-            </div>
+          <button type="button" class="work-card reveal tilt-card" data-category="brand" data-project="veloce">
+            <span class="work-media">
+              <span class="card-sheen" aria-hidden="true"></span>
+              <img src="assets/work-veloce.jpg" width="1280" height="960" decoding="async" alt="Veloce matte charcoal electric bicycle against a warm lime-plaster wall" />
+            </span>
+            <span class="work-caption">
+              <span class="work-left">
+                <span class="work-meta">06 &middot; Electric Mobility</span>
+                <span class="work-title">Veloce Mobility</span>
+                <span class="work-desc">Spec explorer &amp; city test-ride booking funnel</span>
+              </span>
+              <span class="work-arrow-swap" aria-hidden="true">
+                <span class="wa-a">&nearr;</span>
+                <span class="wa-b">&nearr;</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Ledger -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-header-stack reveal">
+          <span class="section-index">02 / Capabilities</span>
+          <h2 class="section-title">Five disciplines under <span class="serif-italic">one roof.</span></h2>
+          <p class="section-desc">Select a discipline to inspect how we scope, design, engineer, and hand over your site.</p>
+        </div>
+
+        <div class="capabilities-layout reveal">
+          <div class="cap-list" id="capList" role="tablist" aria-label="Studio capabilities">
+            <span class="cap-indicator" id="capIndicator" aria-hidden="true"></span>
+            <button type="button" class="cap-tab" id="cap-tab-0" role="tab" aria-selected="true" tabindex="0" data-panel="0">
+              <span class="cap-tab-main"><span class="cap-num">01</span><span class="cap-label">Brand &amp; UI Direction</span></span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="cap-tab" id="cap-tab-1" role="tab" aria-selected="false" tabindex="-1" data-panel="1">
+              <span class="cap-tab-main"><span class="cap-num">02</span><span class="cap-label">Custom Engineering</span></span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="cap-tab" id="cap-tab-2" role="tab" aria-selected="false" tabindex="-1" data-panel="2">
+              <span class="cap-tab-main"><span class="cap-num">03</span><span class="cap-label">Interaction &amp; Motion</span></span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="cap-tab" id="cap-tab-3" role="tab" aria-selected="false" tabindex="-1" data-panel="3">
+              <span class="cap-tab-main"><span class="cap-num">04</span><span class="cap-label">E-Commerce Systems</span></span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="cap-tab" id="cap-tab-4" role="tab" aria-selected="false" tabindex="-1" data-panel="4">
+              <span class="cap-tab-main"><span class="cap-num">05</span><span class="cap-label">SEO &amp; Ongoing Care</span></span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="cap-panel-frame">
+            <article class="cap-panel" role="tabpanel" aria-labelledby="cap-tab-0" data-panel-idx="0">
+              <span class="cap-panel-kicker">Discipline 01 &mdash; Strategy &amp; Art Direction</span>
+              <h3>Brand &amp; UI/UX Design</h3>
+              <p>Before writing code, we clarify your narrative, typography pairing, color discipline, and buyer journey so every screen reads effortlessly across phones and large monitors.</p>
+              <ul class="cap-deliverables">
+                <li>Conversion-first information architecture</li>
+                <li>Bespoke type scales &amp; color tokens</li>
+                <li>Interactive wireframes before build</li>
+                <li>Mobile-first responsive layouts</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary" data-preselect="Brand &amp; UI Design">Request UI quote &rarr;</a>
+            </article>
+
+            <article class="cap-panel" role="tabpanel" aria-labelledby="cap-tab-1" data-panel-idx="1" hidden>
+              <span class="cap-panel-kicker">Discipline 02 &mdash; Clean Codebase</span>
+              <h3>Custom Full-Stack Development</h3>
+              <p>Lean, readable HTML, CSS, JavaScript, and Python APIs tailored around your workflow &mdash; complete with private enquiry storage, CSV exports, and email notifications.</p>
+              <ul class="cap-deliverables">
+                <li>Sub-second load times &amp; semantic HTML5</li>
+                <li>Enquiry capture API &amp; private admin inbox</li>
+                <li>CSV formula-safe exports &amp; validation</li>
+                <li>Clean Git handover with documentation</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary" data-preselect="Custom Website Development">Build with us &rarr;</a>
+            </article>
+
+            <article class="cap-panel" role="tabpanel" aria-labelledby="cap-tab-2" data-panel-idx="2" hidden>
+              <span class="cap-panel-kicker">Discipline 03 &mdash; Tactile Restraint</span>
+              <h3>Interaction &amp; Motion Design</h3>
+              <p>Motion should clarify state, never distract. We craft subtle GPU-composited reveals, calm image transitions, and crisp keyboard interactions that respect reduced-motion preferences.</p>
+              <ul class="cap-deliverables">
+                <li>Restrained scroll reveals &amp; image zooms</li>
+                <li>Native dialog &amp; accordion transitions</li>
+                <li>60fps composited transforms only</li>
+                <li>Full prefers-reduced-motion compliance</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary" data-preselect="Animated Portfolio / Showcase">Discuss motion &rarr;</a>
+            </article>
+
+            <article class="cap-panel" role="tabpanel" aria-labelledby="cap-tab-3" data-panel-idx="3" hidden>
+              <span class="cap-panel-kicker">Discipline 04 &mdash; Revenue Flows</span>
+              <h3>E-Commerce &amp; Payment Integration</h3>
+              <p>Editorial storefronts designed around product photography and frictionless checkout &mdash; wired for Stripe, Razorpay, UPI, or direct WhatsApp order flows.</p>
+              <ul class="cap-deliverables">
+                <li>Custom product grids &amp; detail sheets</li>
+                <li>Razorpay, Stripe &amp; PayPal readiness</li>
+                <li>One-tap mobile checkout ergonomics</li>
+                <li>Automated confirmation emails</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary" data-preselect="E-Commerce Store">Launch your store &rarr;</a>
+            </article>
+
+            <article class="cap-panel" role="tabpanel" aria-labelledby="cap-tab-4" data-panel-idx="4" hidden>
+              <span class="cap-panel-kicker">Discipline 05 &mdash; Longevity</span>
+              <h3>SEO, Hosting &amp; Ongoing Care</h3>
+              <p>Launch is day one. We wire technical SEO metadata, Open Graph cards, HTTPS edge deployment, speed checks, and calm ongoing updates over email or WhatsApp.</p>
+              <ul class="cap-deliverables">
+                <li>Semantic markup &amp; Open Graph previews</li>
+                <li>Vercel / edge deployment &amp; SSL setup</li>
+                <li>Core Web Vitals &amp; image optimization</li>
+                <li>Direct email &amp; WhatsApp support</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary" data-preselect="Maintenance &amp; SEO">Explore care plans &rarr;</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Principles -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header-stack reveal">
+          <span class="section-index">03 / Why Kinetix</span>
+          <h2 class="section-title">Built without template bloat or <span class="serif-italic">agency theatre.</span></h2>
+        </div>
+
+        <div class="principles-grid reveal">
+          <article class="principle-item">
+            <span class="principle-num">01</span>
+            <h3>Lean, hand-built code</h3>
+            <p>No bloated page-builder themes or 40 mystery plugins. Every stylesheet, script, and endpoint is written deliberately so pages open immediately.</p>
+          </article>
+          <article class="principle-item">
+            <span class="principle-num">02</span>
+            <h3>Editorial art direction</h3>
+            <p>Thoughtful proportions, real photographic direction, and restrained typography make your business look established the moment a visitor lands.</p>
+          </article>
+          <article class="principle-item">
+            <span class="principle-num">03</span>
+            <h3>Phone-first clarity</h3>
+            <p>Most enquiries begin on a phone screen from Instagram or WhatsApp. We design and test mobile reading rhythm alongside desktop spreads.</p>
+          </article>
+          <article class="principle-item">
+            <span class="principle-num">04</span>
+            <h3>Working enquiry inbox</h3>
+            <p>Every brief lands in a searchable Admin Inbox with status tracking, one-click WhatsApp reply links, CSV export, and optional SMTP email alerts.</p>
+          </article>
+          <article class="principle-item">
+            <span class="principle-num">05</span>
+            <h3>Accessible by default</h3>
+            <p>Native dialogs, keyboard navigation, crisp color contrast, proper semantic headings, and reduced-motion support are built into the foundation.</p>
+          </article>
+          <article class="principle-item">
+            <span class="principle-num">06</span>
+            <h3>Full ownership at launch</h3>
+            <p>Zero platform lock-in or surprise retainer traps. On handover, the repository, assets, and deployment configuration belong 100% to you.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Pricing Section -->
+    <!-- Process -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-header-stack reveal">
+          <span class="section-index">04 / Process</span>
+          <h2 class="section-title">From rough notes to live site in <span class="serif-italic">four chapters.</span></h2>
+        </div>
+
+        <div class="process-rail reveal" id="processRail" aria-hidden="true">
+          <span class="process-rail-fill" id="processRailFill"></span>
+        </div>
+        <div class="process-grid reveal">
+          <article class="process-step">
+            <div class="step-meta"><strong>01</strong><span>Days 1&ndash;2</span></div>
+            <h3>The Brief</h3>
+            <p>Share your notes, references, or voice memo via email, WhatsApp, or the form below. We return a crisp sitemap and fixed quote within 24 hours.</p>
+          </article>
+          <article class="process-step">
+            <div class="step-meta"><strong>02</strong><span>Days 3&ndash;6</span></div>
+            <h3>Art Direction</h3>
+            <p>We establish typography, palette, imagery tone, and layout rhythm before engineering. You review honestly until the visual voice clicks.</p>
+          </article>
+          <article class="process-step">
+            <div class="step-meta"><strong>03</strong><span>Days 7&ndash;12</span></div>
+            <h3>Build Sprint</h3>
+            <p>We code the responsive frontend, wire up the enquiry backend and admin inbox, optimize images, and share a private live preview link.</p>
+          </article>
+          <article class="process-step">
+            <div class="step-meta"><strong>04</strong><span>Days 13&ndash;14</span></div>
+            <h3>Launch &amp; Handover</h3>
+            <p>Final QA across phone and desktop, domain SSL connection, clean Git handover, and 30 days of calm post-launch tweaks included on Growth builds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
     <section class="section" id="pricing">
       <div class="container">
-        <div class="section-head slide-window" data-delay="0">
-          <span class="section-tag">05 / TRANSPARENT PRICING</span>
-          <h2 class="section-title">Simple packages. <span class="accent">No surprise invoices.</span></h2>
-          <p class="section-desc">Every plan includes custom responsive design, smooth animations, SEO setup, and a working enquiry system.</p>
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">05 / Pricing</span>
+            <h2 class="section-title">Clear scope. <span class="serif-italic">Fixed pricing.</span></h2>
+            <p class="section-desc">Switch between USD and INR &mdash; your selection syncs straight into the project brief below.</p>
+          </div>
+          <div class="currency-toggle" id="currencyToggle" role="group" aria-label="Select pricing currency">
+            <span class="currency-thumb" id="currencyThumb" aria-hidden="true"></span>
+            <button type="button" class="currency-btn active" data-currency="USD" aria-pressed="true">USD $</button>
+            <button type="button" class="currency-btn" data-currency="INR" aria-pressed="false">INR &#8377;</button>
+          </div>
         </div>
 
-        <div class="pricing-grid">
-          <article class="price-card slide-window" data-delay="0">
-            <div class="price-head">
-              <span class="plan-name">Launchpad</span>
-              <div class="plan-price">$499 <span>/ project</span></div>
-              <p>Ideal for freelancers, founders, and local businesses needing a sharp online home fast.</p>
+        <div class="pricing-grid reveal">
+          <article class="price-card">
+            <div>
+              <div class="plan-top"><span class="plan-name">Launchpad</span></div>
+              <div class="plan-price"><span class="price-amount" data-usd="$499" data-inr="&#8377;41,000">$499</span><span class="plan-suffix">/ project</span></div>
+              <p class="plan-desc">For independent founders and local businesses needing a sharp, credible web presence fast.</p>
+              <ul class="plan-list">
+                <li>Single-page site (up to 4 sections)</li>
+                <li>Custom editorial UI &amp; mobile layout</li>
+                <li>Enquiry form &amp; email alerts</li>
+                <li>On-page SEO &amp; speed optimization</li>
+                <li>7-day delivery</li>
+              </ul>
             </div>
-            <ul class="check-list">
-              <li>Single-page or up to 3 sections</li>
-              <li>Custom responsive UI &amp; animations</li>
-              <li>Enquiry form connected to email/inbox</li>
-              <li>Mobile &amp; SEO optimization</li>
-              <li>Delivery in 7 days</li>
-            </ul>
-            <a href="#contact" class="btn btn-outline btn-block" data-budget="$499 - Launchpad">Choose Launchpad</a>
+            <a href="#contact" class="btn btn-outline btn-block" data-budget-key="launchpad" data-budget="$499 - Launchpad">Choose Launchpad</a>
           </article>
 
-          <article class="price-card featured slide-window" data-delay="1">
-            <div class="popular-badge">MOST POPULAR</div>
-            <div class="price-head">
-              <span class="plan-name">Growth Studio</span>
-              <div class="plan-price">$1,199 <span>/ project</span></div>
-              <p>Our complete multi-page studio build engineered to impress clients and drive steady leads.</p>
+          <article class="price-card featured">
+            <div>
+              <div class="plan-top">
+                <span class="plan-name">Growth Studio</span>
+                <span class="plan-tag">Recommended</span>
+              </div>
+              <div class="plan-price"><span class="price-amount" data-usd="$1,199" data-inr="&#8377;99,000">$1,199</span><span class="plan-suffix">/ project</span></div>
+              <p class="plan-desc">Our signature studio build designed to elevate your brand and capture qualified leads steadily.</p>
+              <ul class="plan-list">
+                <li>Up to 6 custom pages &amp; case studies</li>
+                <li>Bespoke art direction &amp; visual assets</li>
+                <li>Enquiry backend + Admin Inbox + CSV</li>
+                <li>Booking or CMS integration</li>
+                <li>30 days post-launch support</li>
+              </ul>
             </div>
-            <ul class="check-list">
-              <li>Up to 6 custom pages / windows</li>
-              <li>Bespoke sliding window choreography</li>
-              <li>Lead capture backend + Admin Inbox + CSV</li>
-              <li>CMS or booking calendar integration</li>
-              <li>30 days free post-launch support</li>
-            </ul>
-            <a href="#contact" class="btn btn-primary btn-block" data-budget="$1,199 - Growth Studio">Start Growth Build</a>
+            <a href="#contact" class="btn btn-inverted btn-block" data-budget-key="growth" data-budget="$1,199 - Growth Studio">Start Growth Build</a>
           </article>
 
-          <article class="price-card slide-window" data-delay="2">
-            <div class="price-head">
-              <span class="plan-name">Custom / E-Com</span>
-              <div class="plan-price">$2,400+ <span>/ project</span></div>
-              <p>Tailored web applications, full e-commerce storefronts, and custom API integrations.</p>
+          <article class="price-card">
+            <div>
+              <div class="plan-top"><span class="plan-name">Custom / E-Com</span></div>
+              <div class="plan-price"><span class="price-amount" data-usd="$2,400+" data-inr="&#8377;1,99,000+">$2,400+</span><span class="plan-suffix">/ project</span></div>
+              <p class="plan-desc">Bespoke storefronts, web applications, and custom API integrations built to scale cleanly.</p>
+              <ul class="plan-list">
+                <li>Unlimited pages &amp; custom backend</li>
+                <li>Razorpay / Stripe checkout integration</li>
+                <li>Dashboards, auth &amp; data flows</li>
+                <li>Direct WhatsApp &amp; Slack channel</li>
+                <li>Launch &amp; architecture guidance</li>
+              </ul>
             </div>
-            <ul class="check-list">
-              <li>Unlimited sections &amp; custom backend</li>
-              <li>Stripe / Razorpay checkout integration</li>
-              <li>User accounts, dashboards &amp; analytics</li>
-              <li>Priority Slack / WhatsApp channel</li>
-              <li>Dedicated launch &amp; scale consulting</li>
-            </ul>
-            <a href="#contact" class="btn btn-outline btn-block" data-budget="$2,400+ - Custom / E-Com">Request Custom Quote</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Who We Build For -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head slide-window" data-delay="0">
-          <span class="section-tag">06 / WHO WE BUILD FOR</span>
-          <h2 class="section-title">Crafted for every kind of <span class="accent">ambitious idea.</span></h2>
-          <p class="section-desc">Whether you’re launching your first brand or upgrading an outdated site, we tailor every window and interaction to your audience.</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card slide-window" data-delay="0">
-            <div class="feat-top">
-              <span class="feat-num">A</span>
-              <div class="feat-icon">🚀</div>
-            </div>
-            <h3>Startups &amp; SaaS</h3>
-            <p>Sharp product launch pages, interactive feature tours, pricing tables, and waitlist capture flows that look investor-ready on day one.</p>
-          </article>
-
-          <article class="feature-card slide-window" data-delay="1">
-            <div class="feat-top">
-              <span class="feat-num">B</span>
-              <div class="feat-icon">🛍️</div>
-            </div>
-            <h3>D2C &amp; Local Brands</h3>
-            <p>Cafés, studios, skincare lines, boutiques, and restaurants — bold online storefronts that turn Instagram visitors into WhatsApp orders.</p>
-          </article>
-
-          <article class="feature-card slide-window" data-delay="2">
-            <div class="feat-top">
-              <span class="feat-num">C</span>
-              <div class="feat-icon">🎨</div>
-            </div>
-            <h3>Creators &amp; Portfolios</h3>
-            <p>Photographers, designers, architects, and consultants who want an unforgettable gallery with smooth sliding case studies.</p>
-          </article>
-
-          <article class="feature-card slide-window" data-delay="3">
-            <div class="feat-top">
-              <span class="feat-num">D</span>
-              <div class="feat-icon">🏢</div>
-            </div>
-            <h3>Service Businesses</h3>
-            <p>Interior firms, gyms, clinics, and agencies needing clear service breakdowns, trust-building layouts, and an enquiry inbox that works.</p>
-          </article>
-
-          <article class="feature-card slide-window" data-delay="4">
-            <div class="feat-top">
-              <span class="feat-num">E</span>
-              <div class="feat-icon">🎟️</div>
-            </div>
-            <h3>Events &amp; Product Drops</h3>
-            <p>Countdown teasers, speaker grids, venue guides, and fast RSVP or ticket-enquiry pages built for mobile shares.</p>
-          </article>
-
-          <article class="feature-card slide-window" data-delay="5">
-            <div class="feat-top">
-              <span class="feat-num">F</span>
-              <div class="feat-icon">✨</div>
-            </div>
-            <h3>Custom Redesigns</h3>
-            <p>Swap out slow, clunky templates for a lightweight, animated website with crisp typography and modern dark or light aesthetics.</p>
+            <a href="#contact" class="btn btn-outline btn-block" data-budget-key="custom" data-budget="$2,400+ - Custom / E-Com">Request custom quote</a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container narrow">
-        <div class="section-head slide-window" data-delay="0">
-          <span class="section-tag">07 / FAQ</span>
-          <h2 class="section-title">Quick answers before we <span class="accent">build.</span></h2>
+        <div class="section-header-stack reveal">
+          <span class="section-index">06 / Questions</span>
+          <h2 class="section-title">Practical answers before we <span class="serif-italic">begin.</span></h2>
         </div>
 
-        <div class="faq-list slide-window" data-delay="1">
-          <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">
-              <span>How long does it take to build my website?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a"><p>Most landing pages ship in 5–7 days. Full multi-page agency, portfolio, or business websites launch within 10–14 days once we finalize your brief.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">
-              <span>How do I receive client enquiries after launch?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a"><p>Every submission is saved straight to your Admin Inbox dashboard (with search, status tracking, and CSV export) and can also trigger instant email notifications via SMTP or Gmail.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">
-              <span>Do I get full ownership of the code and design?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a"><p>100% yes. Upon final delivery, all source files, assets, and deployment configs belong entirely to you with zero monthly platform lock-in.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">
-              <span>Can you redesign an existing slow website?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a"><p>Absolutely. We routinely replace dated WordPress or slow template sites with lightweight, animated custom builds engineered for speed and clarity.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">
-              <span>What do I need to send you to get started?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a"><p>Just your brand name, a quick idea of what you do, and 1–2 websites whose vibe you like. Even if you don’t have final copy or logo yet, we’ll help shape it.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">
-              <span>Can I request tweaks after seeing the first preview?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a"><p>Yes — every package includes revision rounds over email or WhatsApp so colors, spacing, animations, and wording feel exactly right before launch.</p></div>
-          </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary class="faq-q">How long does a website build take?</summary>
+            <div class="faq-a"><p>Focused landing pages typically ship in 5&ndash;7 days. Multi-page studio, portfolio, or business sites launch within 10&ndash;14 days after we confirm scope and direction.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">How do enquiries reach me after launch?</summary>
+            <div class="faq-a"><p>Every submission is stored in your private Admin Inbox (with search, status tracking, WhatsApp reply links, and safe CSV export) and can send instant email alerts via SMTP or Gmail.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Do I own the code and assets outright?</summary>
+            <div class="faq-a"><p>Yes. On handover, the complete repository, stylesheets, scripts, assets, and deployment configs belong entirely to you with zero monthly platform lock-in.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Can you replace an existing slow website?</summary>
+            <div class="faq-a"><p>Yes. We regularly replace sluggish template sites with lean, custom-coded builds that load faster, read more clearly, and convert better on mobile.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">What do you need from me to start?</summary>
+            <div class="faq-a"><p>Your brand name, a short description of what you offer, and one or two websites whose mood you admire. Rough copy is completely fine &mdash; we help edit it.</p></div>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- Contact / Enquiry Section -->
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-info slide-window" data-delay="0">
-            <span class="section-tag">08 / START A PROJECT</span>
-            <h2 class="section-title">Tell us about your <span class="accent">next website.</span></h2>
-            <p class="section-desc">Fill in your details and hit submit — your enquiry lands directly in our inbox and our team responds with a tailored roadmap &amp; estimate within 24 hours.</p>
+    <!-- Contact / Project Brief -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="section-index">07 / Start a project</span>
+          <h2 class="section-title">Tell us about your <span class="serif-italic">next site.</span></h2>
+          <p class="section-desc">Send a short brief and we&rsquo;ll reply with a clear roadmap, timeline, and fixed estimate within 24 hours.</p>
 
-            <div class="contact-cards">
-              <a class="c-card" href="mailto:hello@kinetix.studio">
-                <span class="c-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </span>
-                <div>
-                  <small>Direct Email</small>
-                  <strong>hello@kinetix.studio</strong>
-                </div>
-              </a>
-              <a class="c-card" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">
-                <span class="c-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                </span>
-                <div>
-                  <small>WhatsApp (No Calls)</small>
-                  <strong>+91 98765 43210</strong>
-                </div>
-              </a>
-              <div class="c-card">
-                <span class="c-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                </span>
-                <div>
-                  <small>Response Guarantee</small>
-                  <strong>Under 24 Hours (Mon–Sat)</strong>
-                </div>
-              </div>
+          <div class="contact-list">
+            <div class="contact-row">
+              <span>Email</span>
+              <a href="mailto:hello@kinetix.studio">hello@kinetix.studio</a>
+            </div>
+            <div class="contact-row">
+              <span>WhatsApp</span>
+              <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">+91 98765 43210 &nearr;</a>
+            </div>
+            <div class="contact-row">
+              <span>Response</span>
+              <strong>Under 24 hrs (Mon&ndash;Sat)</strong>
             </div>
           </div>
+        </div>
 
-          <div class="form-shell slide-window" data-delay="1">
-            <form id="enquiryForm" novalidate>
-              <div class="form-row two-col">
-                <div class="field">
-                  <label for="name">Full Name <span class="req">*</span></label>
-                  <input type="text" id="name" name="name" placeholder="e.g. Priya Sharma" required autocomplete="name" />
-                </div>
-                <div class="field">
-                  <label for="phone">WhatsApp Number <span class="req">*</span></label>
-                  <input type="tel" id="phone" name="phone" placeholder="e.g. +91 98765 43210" required autocomplete="tel" />
-                </div>
-              </div>
-
-              <div class="form-row two-col">
-                <div class="field">
-                  <label for="email">Email Address <span class="req">*</span></label>
-                  <input type="email" id="email" name="email" placeholder="you@company.com" required autocomplete="email" />
-                </div>
-                <div class="field">
-                  <label for="company">Company / Brand Name</label>
-                  <input type="text" id="company" name="company" placeholder="Optional" autocomplete="organization" />
-                </div>
-              </div>
-
-              <div class="form-row two-col">
-                <div class="field">
-                  <label for="service">What do you need?</label>
-                  <select id="service" name="service">
-                    <option value="Custom Website Development">Custom Website Development</option>
-                    <option value="Brand & UI Design">Brand &amp; UI Design</option>
-                    <option value="Animated Portfolio / Showcase">Animated Portfolio / Showcase</option>
-                    <option value="E-Commerce Store">E-Commerce Store</option>
-                    <option value="Website Redesign">Website Redesign</option>
-                    <option value="Maintenance & SEO">Maintenance &amp; SEO</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="budget">Estimated Budget</label>
-                  <select id="budget" name="budget">
-                    <option value="$499 - Launchpad">$499 — Launchpad</option>
-                    <option value="$1,199 - Growth Studio" selected>$1,199 — Growth Studio</option>
-                    <option value="$2,400+ - Custom / E-Com">$2,400+ — Custom / E-Com</option>
-                    <option value="Not sure yet">Not sure yet</option>
-                  </select>
-                </div>
-              </div>
-
+        <div class="form-shell reveal">
+          <form id="enquiryForm" novalidate>
+            <div class="form-row">
               <div class="field">
-                <label for="timeline">Preferred Timeline</label>
-                <select id="timeline" name="timeline">
-                  <option value="ASAP (1-2 weeks)">ASAP (1–2 weeks)</option>
-                  <option value="Within a month">Within a month</option>
-                  <option value="1-3 months">1–3 months</option>
-                  <option value="Flexible">Flexible</option>
+                <label for="name">Full Name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Priya Sharma" required maxlength="120" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="phone">WhatsApp Number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required maxlength="32" autocomplete="tel" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@company.com" required maxlength="254" autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="company">Company / Brand</label>
+                <input type="text" id="company" name="company" placeholder="Optional" maxlength="120" autocomplete="organization" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="service">What do you need?</label>
+                <select id="service" name="service">
+                  <option value="Custom Website Development">Custom Website Development</option>
+                  <option value="Brand & UI Design">Brand &amp; UI Design</option>
+                  <option value="Animated Portfolio / Showcase">Animated Portfolio / Showcase</option>
+                  <option value="E-Commerce Store">E-Commerce Store</option>
+                  <option value="Website Redesign">Website Redesign</option>
+                  <option value="Maintenance & SEO">Maintenance &amp; SEO</option>
                 </select>
               </div>
-
               <div class="field">
-                <label for="message">Project Details <span class="req">*</span></label>
-                <textarea id="message" name="message" rows="4" placeholder="Tell us about your business, what kind of website you'd like, and any reference links you love..." required></textarea>
+                <label for="budget">Estimated Budget</label>
+                <select id="budget" name="budget">
+                  <option value="$499 - Launchpad" data-key="launchpad">$499 &mdash; Launchpad</option>
+                  <option value="$1,199 - Growth Studio" data-key="growth" selected>$1,199 &mdash; Growth Studio</option>
+                  <option value="$2,400+ - Custom / E-Com" data-key="custom">$2,400+ &mdash; Custom / E-Com</option>
+                  <option value="Not sure yet" data-key="unsure">Not sure yet</option>
+                </select>
               </div>
+            </div>
 
-              <div class="form-error" id="formError" role="alert"></div>
+            <div class="field">
+              <label for="timeline">Preferred Timeline</label>
+              <select id="timeline" name="timeline">
+                <option value="ASAP (1-2 weeks)">ASAP (1&ndash;2 weeks)</option>
+                <option value="Within a month">Within a month</option>
+                <option value="1-3 months">1&ndash;3 months</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
 
-              <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn">
-                <span class="btn-label">Send Project Enquiry</span>
-                <span class="btn-spinner" aria-hidden="true"></span>
-                <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </button>
+            <div class="field">
+              <div class="field-label-row">
+                <label for="message">Project Details <span class="req">*</span></label>
+                <span class="char-count" id="messageCount" aria-live="polite">0 / 3000</span>
+              </div>
+              <textarea id="message" name="message" rows="4" maxlength="3000" placeholder="Share a brief outline of your project, goals, and any reference sites you like..." required></textarea>
+            </div>
 
-              <p class="form-note">🔒 Your details are kept strictly confidential and sent straight to our studio inbox.</p>
-            </form>
-          </div>
+            <div class="form-error" id="formError" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn">
+              <span class="btn-label">Send project brief</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <p class="form-note">Kept strictly confidential and delivered directly to our studio inbox.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -907,48 +629,42 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <a href="#top" class="brand">
-          <span class="brand-mark">K</span>
-          <span class="brand-text">Kinetix<sup class="accent">.</sup></span>
-        </a>
-        <p>Designing &amp; engineering websites that stand out and sell.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#services">Services</a>
-        <a href="#features">Features</a>
+      <a href="#top" class="brand">
+        <span>KINETIX</span><span class="brand-dot" aria-hidden="true">.</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer navigation">
         <a href="#work">Work</a>
+        <a href="#services">Capabilities</a>
         <a href="#pricing">Pricing</a>
         <a href="#contact">Enquiry</a>
-        <a href="/admin" class="admin-link">Admin Inbox ↗</a>
-      </div>
-      <div class="footer-copy">© 2026 Kinetix Web Studio. Crafted with precision.</div>
+        <a href="/admin" class="admin-link">Admin Inbox &nearr;</a>
+      </nav>
+      <div class="footer-copy">&copy; 2026 Kinetix Web Studio</div>
     </div>
   </footer>
 
-  <!-- Project Detail Modal -->
-  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
-      <span class="section-tag" id="modalTag">CASE STUDY</span>
-      <h3 id="modalTitle">Project Title</h3>
-      <p id="modalDesc"></p>
+  <!-- Case Study Native Dialog -->
+  <dialog class="studio-dialog" id="projectModal" closedby="any" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Close case study" autofocus>&times;</button>
+    <img class="dialog-photo" id="modalPhoto" src="" alt="" />
+    <div class="dialog-body">
+      <span class="section-index" id="modalTag">Concept Study</span>
+      <h1 class="dialog-title" id="modalTitle">Project Title</h1>
+      <p class="dialog-desc" id="modalDesc"></p>
       <div class="modal-metrics" id="modalMetrics"></div>
-      <a href="#contact" class="btn btn-primary" id="modalCta">Build Something Similar →</a>
+      <a href="#contact" class="btn btn-primary" id="modalCta">Start a similar project &rarr;</a>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Enquiry Success Modal -->
-  <div class="modal-backdrop" id="successModal" aria-hidden="true">
-    <div class="modal-card success-card" role="dialog" aria-modal="true" aria-labelledby="successTitle">
-      <button class="modal-close" id="successClose" aria-label="Close confirmation">×</button>
-      <div class="success-icon">✓</div>
-      <h3 id="successTitle">Enquiry Received!</h3>
-      <p id="successMsg">Thank you! We received your project brief and will reach out within 24 hours.</p>
-      <div class="receipt-box" id="receiptBox"></div>
-      <button class="btn btn-primary btn-block" id="successDone">Back to Website</button>
-    </div>
-  </div>
+  <!-- Enquiry Success Native Dialog -->
+  <dialog class="studio-dialog success-dialog" id="successModal" closedby="any" aria-labelledby="successTitle">
+    <button type="button" class="modal-close" id="successClose" aria-label="Close confirmation">&times;</button>
+    <div class="success-mark" aria-hidden="true">&check;</div>
+    <h1 class="dialog-title" id="successTitle">Brief received.</h1>
+    <p class="dialog-desc" id="successMsg">Thank you &mdash; we received your enquiry and will respond within 24 hours.</p>
+    <div class="receipt-box" id="receiptBox"></div>
+    <button type="button" class="btn btn-primary btn-block" id="successDone" autofocus>Return to site</button>
+  </dialog>
 
   <script src="app.js"></script>
 </body>

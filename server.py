@@ -52,17 +52,100 @@ CSV_FIELDS = [
 
 ALLOWED_STATUSES = {"New", "Contacted", "Proposal Sent", "Closed"}
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,32}$")
+CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+FIELD_LIMITS = {
+    "name": 120,
+    "phone": 32,
+    "email": 254,
+    "company": 120,
+    "service": 100,
+    "budget": 80,
+    "timeline": 80,
+    "message": 3000,
+}
 LOCK = threading.Lock()
+
+
+def csv_safe(value: object) -> str:
+    text = str(value if value is not None else "")
+    if text.startswith(CSV_FORMULA_PREFIXES):
+        return f"'{text}"
+    return text
+
+
+def sanitize_header_text(value: str) -> str:
+    return re.sub(r"[\r\n]+", " ", value).strip()
+
+
+def validate_enquiry_payload(body: dict) -> tuple[dict | None, str | None]:
+    name = str(body.get("name", "")).strip()
+    phone = str(body.get("phone", "")).strip()
+    email = str(body.get("email", "")).strip()
+    company = str(body.get("company", "")).strip()
+    service = str(body.get("service", "Custom Website")).strip() or "Custom Website"
+    budget = str(body.get("budget", "Not specified")).strip() or "Not specified"
+    timeline = str(body.get("timeline", "Flexible")).strip() or "Flexible"
+    message = str(body.get("message", "")).strip()
+
+    cleaned = {
+        "name": name,
+        "phone": phone,
+        "email": email,
+        "company": company,
+        "service": service,
+        "budget": budget,
+        "timeline": timeline,
+        "message": message,
+    }
+    for field, limit in FIELD_LIMITS.items():
+        if len(cleaned[field]) > limit:
+            return None, f"{field.capitalize()} must be {limit} characters or fewer."
+
+    digits = re.sub(r"\D", "", phone)
+    if len(name) < 2:
+        return None, "Please enter your full name."
+    if len(digits) < 7 or len(digits) > 20:
+        return None, "Please enter a valid WhatsApp / phone number."
+    if not EMAIL_RE.match(email):
+        return None, "Please enter a valid email address."
+    if len(message) < 5:
+        return None, "Please share a brief note about your project."
+    return cleaned, None
+
+
+def extract_enquiry_id(path: str) -> str | None:
+    prefix = "/api/enquiries/"
+    if not path.startswith(prefix):
+        return None
+    enquiry_id = path[len(prefix) :].rstrip("/")
+    if not enquiry_id or "/" in enquiry_id or not ID_RE.match(enquiry_id):
+        return None
+    return enquiry_id
+
+
+def atomic_write_bytes(path: Path, data: bytes) -> None:
+    tmp_path = path.with_suffix(f"{path.suffix}.{uuid.uuid4().hex}.tmp")
+    try:
+        tmp_path.write_bytes(data)
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
 
 
 def ensure_storage() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     if not JSON_STORE.exists():
-        JSON_STORE.write_text("[]", encoding="utf-8")
+        atomic_write_bytes(JSON_STORE, b"[]")
     if not CSV_STORE.exists():
-        with CSV_STORE.open("w", newline="", encoding="utf-8") as fh:
-            writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
-            writer.writeheader()
+        buf = io.StringIO()
+        writer = csv.DictWriter(buf, fieldnames=CSV_FIELDS)
+        writer.writeheader()
+        atomic_write_bytes(CSV_STORE, buf.getvalue().encode("utf-8"))
 
 
 def load_enquiries() -> list[dict]:
@@ -74,14 +157,19 @@ def load_enquiries() -> list[dict]:
         return []
 
 
+def render_csv(records: list[dict]) -> bytes:
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=CSV_FIELDS)
+    writer.writeheader()
+    for rec in records:
+        writer.writerow({k: csv_safe(rec.get(k, "")) for k in CSV_FIELDS})
+    return buf.getvalue().encode("utf-8")
+
+
 def save_enquiries(records: list[dict]) -> None:
     ensure_storage()
-    JSON_STORE.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
-    with CSV_STORE.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
-        writer.writeheader()
-        for rec in records:
-            writer.writerow({k: rec.get(k, "") for k in CSV_FIELDS})
+    atomic_write_bytes(JSON_STORE, json.dumps(records, indent=2, ensure_ascii=False).encode("utf-8"))
+    atomic_write_bytes(CSV_STORE, render_csv(records))
 
 
 def maybe_send_email_notification(record: dict) -> bool:
@@ -92,9 +180,15 @@ def maybe_send_email_notification(record: dict) -> bool:
     if not (host and user and password and notify_to):
         return False
 
-    port = int(os.getenv("SMTP_PORT", "587"))
+    try:
+        port = int(os.getenv("SMTP_PORT", "587"))
+    except ValueError:
+        port = 587
+
     msg = EmailMessage()
-    msg["Subject"] = f"New Website Enquiry from {record['name']} ({record['service']})"
+    subject_name = sanitize_header_text(record["name"])
+    subject_service = sanitize_header_text(record["service"])
+    msg["Subject"] = f"New Website Enquiry from {subject_name} ({subject_service})"
     msg["From"] = user
     msg["To"] = notify_to
     msg.set_content(
@@ -102,14 +196,14 @@ def maybe_send_email_notification(record: dict) -> bool:
             [
                 "You received a new website enquiry:",
                 "",
-                f"Name:     {record['name']}",
-                f"Phone:    {record['phone']}",
-                f"Email:    {record['email']}",
-                f"Company:  {record['company'] or '-'}",
-                f"Service:  {record['service']}",
-                f"Budget:   {record['budget']}",
-                f"Timeline: {record['timeline']}",
-                f"Date:     {record['created_at']}",
+                f"Name:      {record['name']}",
+                f"WhatsApp:  {record['phone']}",
+                f"Email:     {record['email']}",
+                f"Company:   {record['company'] or '-'}",
+                f"Service:   {record['service']}",
+                f"Budget:    {record['budget']}",
+                f"Timeline:  {record['timeline']}",
+                f"Date:      {record['created_at']}",
                 "",
                 "Message:",
                 record["message"],
@@ -128,7 +222,11 @@ def maybe_send_email_notification(record: dict) -> bool:
 
 
 class StudioHandler(BaseHTTPRequestHandler):
-    server_version = "KinetixStudio/1.0"
+    server_version = "KinetixStudio/1.1"
+
+    def _send_security_headers(self) -> None:
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
 
     def _send_json(self, status: int, payload: dict | list) -> None:
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -139,11 +237,16 @@ class StudioHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS")
+        self._send_security_headers()
         self.end_headers()
         self.wfile.write(raw)
 
     def _read_json_body(self) -> dict | None:
-        length = int(self.headers.get("Content-Length", "0"))
+        raw_len = self.headers.get("Content-Length", "0")
+        try:
+            length = int(raw_len)
+        except (TypeError, ValueError):
+            return None
         if length <= 0 or length > 1_000_000:
             return None
         try:
@@ -185,6 +288,7 @@ class StudioHandler(BaseHTTPRequestHandler):
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
+        self._send_security_headers()
         self.end_headers()
         self.wfile.write(data)
 
@@ -193,36 +297,46 @@ class StudioHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS")
+        self._send_security_headers()
         self.end_headers()
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = parsed.path
 
+        if path == "/favicon.ico":
+            self.send_response(HTTPStatus.NO_CONTENT)
+            self._send_security_headers()
+            self.end_headers()
+            return
+
         if path == "/api/health":
-            self._send_json(HTTPStatus.OK, {"ok": True, "service": "kinetix-studio"})
+            self._send_json(
+                HTTPStatus.OK,
+                {"ok": True, "service": "kinetix-studio", "storage": "local-file"},
+            )
             return
 
         if path == "/api/enquiries":
             with LOCK:
                 records = load_enquiries()
             records.sort(key=lambda r: r.get("created_at", ""), reverse=True)
-            self._send_json(HTTPStatus.OK, {"enquiries": records, "count": len(records)})
+            self._send_json(
+                HTTPStatus.OK,
+                {"enquiries": records, "count": len(records), "storage": "local-file"},
+            )
             return
 
         if path == "/api/enquiries/export.csv":
             with LOCK:
                 records = load_enquiries()
-            buf = io.StringIO()
-            writer = csv.DictWriter(buf, fieldnames=CSV_FIELDS)
-            writer.writeheader()
-            for rec in records:
-                writer.writerow({k: rec.get(k, "") for k in CSV_FIELDS})
-            data = buf.getvalue().encode("utf-8")
+            data = render_csv(records)
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", "text/csv; charset=utf-8")
             self.send_header("Content-Disposition", 'attachment; filename="kinetix-enquiries.csv"')
+            self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", str(len(data)))
+            self._send_security_headers()
             self.end_headers()
             self.wfile.write(data)
             return
@@ -240,43 +354,16 @@ class StudioHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid JSON body"})
             return
 
-        name = str(body.get("name", "")).strip()
-        phone = str(body.get("phone", "")).strip()
-        email = str(body.get("email", "")).strip()
-        company = str(body.get("company", "")).strip()
-        service = str(body.get("service", "Custom Website")).strip()
-        budget = str(body.get("budget", "Not specified")).strip()
-        timeline = str(body.get("timeline", "Flexible")).strip()
-        message = str(body.get("message", "")).strip()
-
-        if len(name) < 2:
-            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Please enter your full name."})
-            return
-        if len(re.sub(r"\D", "", phone)) < 7:
-            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Please enter a valid phone number."})
-            return
-        if not EMAIL_RE.match(email):
-            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Please enter a valid email address."})
-            return
-        if len(message) < 5:
-            self._send_json(
-                HTTPStatus.BAD_REQUEST,
-                {"error": "Please share a brief note about your project."},
-            )
+        cleaned, error = validate_enquiry_payload(body)
+        if error or cleaned is None:
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": error or "Invalid enquiry payload."})
             return
 
         record = {
             "id": uuid.uuid4().hex[:10].upper(),
             "created_at": datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M:%S %z"),
             "status": "New",
-            "name": name,
-            "phone": phone,
-            "email": email,
-            "company": company,
-            "service": service,
-            "budget": budget,
-            "timeline": timeline,
-            "message": message,
+            **cleaned,
         }
 
         with LOCK:
@@ -302,12 +389,15 @@ class StudioHandler(BaseHTTPRequestHandler):
 
     def do_PATCH(self) -> None:
         parsed = urlparse(self.path)
-        prefix = "/api/enquiries/"
-        if not parsed.path.startswith(prefix):
+        if not parsed.path.startswith("/api/enquiries/"):
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint not found"})
             return
 
-        enquiry_id = parsed.path[len(prefix) :].strip()
+        enquiry_id = extract_enquiry_id(parsed.path)
+        if not enquiry_id:
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid enquiry ID"})
+            return
+
         body = self._read_json_body()
         if body is None:
             self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid JSON body"})
@@ -338,12 +428,15 @@ class StudioHandler(BaseHTTPRequestHandler):
 
     def do_DELETE(self) -> None:
         parsed = urlparse(self.path)
-        prefix = "/api/enquiries/"
-        if not parsed.path.startswith(prefix):
+        if not parsed.path.startswith("/api/enquiries/"):
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint not found"})
             return
 
-        enquiry_id = parsed.path[len(prefix) :].strip()
+        enquiry_id = extract_enquiry_id(parsed.path)
+        if not enquiry_id:
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid enquiry ID"})
+            return
+
         with LOCK:
             records = load_enquiries()
             new_records = [r for r in records if r.get("id") != enquiry_id]

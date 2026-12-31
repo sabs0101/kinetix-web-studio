@@ -1,101 +1,166 @@
 (() => {
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
 
   /* -------------------------------------------------
-   * Navbar Scroll State & Scroll Progress Bar
+   * Navbar Scroll State, Progress Hairline & Hero Parallax
    * ------------------------------------------------- */
   const navbar = $("#navbar");
   const scrollProgress = $("#scrollProgress");
+  const heroImg = $("#heroImg");
+  const processRail = $("#processRail");
 
   const updateScrollUI = () => {
     const y = window.scrollY;
-    navbar?.classList.toggle("scrolled", y > 24);
+    navbar?.classList.toggle("scrolled", y > 16);
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const pct = maxScroll > 0 ? Math.min(100, (y / maxScroll) * 100) : 0;
     if (scrollProgress) scrollProgress.style.width = `${pct}%`;
+
+    // Subtle scroll-linked parallax on the hero photograph
+    if (heroImg && !prefersReducedMotion && y < window.innerHeight * 1.3) {
+      const ty = Math.min(48, y * 0.08);
+      heroImg.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(1.03)`;
+    }
+
+    // Draw terracotta timeline rail across the 4 process chapters
+    if (processRail && !processRail.classList.contains("is-drawn")) {
+      const rect = processRail.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.88) {
+        processRail.classList.add("is-drawn");
+      }
+    }
   };
   window.addEventListener("scroll", updateScrollUI, { passive: true });
   updateScrollUI();
 
   /* -------------------------------------------------
-   * Mobile Menu Drawer
+   * Mobile Menu Drawer (Esc + Outside Click)
    * ------------------------------------------------- */
   const menuToggle = $("#menuToggle");
   const navLinks = $("#navLinks");
 
-  menuToggle?.addEventListener("click", () => {
+  const closeMenu = () => {
+    navLinks?.classList.remove("open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  };
+
+  menuToggle?.addEventListener("click", (e) => {
+    e.stopPropagation();
     const open = navLinks.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(open));
   });
 
-  $$("a", navLinks).forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle?.setAttribute("aria-expanded", "false");
-    });
+  $$("a", navLinks).forEach((link) => link.addEventListener("click", closeMenu));
+
+  document.addEventListener("click", (e) => {
+    if (!navLinks?.classList.contains("open")) return;
+    if (!navLinks.contains(e.target) && !menuToggle?.contains(e.target)) closeMenu();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navLinks?.classList.contains("open")) {
+      closeMenu();
+      menuToggle?.focus();
+    }
   });
 
   /* -------------------------------------------------
-   * Ambient Cursor Glow (Desktop)
+   * Restrained Staggered Scroll Reveals
    * ------------------------------------------------- */
-  const cursorGlow = $("#cursorGlow");
-  if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
-    window.addEventListener("pointermove", (e) => {
-      cursorGlow.style.opacity = "1";
-      cursorGlow.style.left = `${e.clientX}px`;
-      cursorGlow.style.top = `${e.clientY}px`;
-    });
-  }
-
-  /* -------------------------------------------------
-   * Sequential Sliding Window Reveals (One by One)
-   * ------------------------------------------------- */
-  const slideWindows = $$(".slide-window");
-  slideWindows.forEach((el) => {
-    const delay = Number(el.dataset.delay ?? 0);
-    el.style.setProperty("--stagger", String(delay));
-  });
-
-  const revealInViewport = () => {
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-    slideWindows.forEach((el) => {
-      if (el.classList.contains("is-visible")) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top < vh * 0.96 && rect.bottom > 0) {
-        el.classList.add("is-visible");
-      }
-    });
-  };
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
+  const reveals = $$(".reveal");
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const obs = new IntersectionObserver(
+      (entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
+            const delay = Number(entry.target.style.getPropertyValue("--stagger") || 0) * 90;
+            setTimeout(() => entry.target.classList.add("is-visible"), delay);
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.05, rootMargin: "0px 0px -10px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -20px 0px" }
     );
-    slideWindows.forEach((el) => observer.observe(el));
+    reveals.forEach((el) => obs.observe(el));
+    setTimeout(() => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      reveals.forEach((el) => {
+        if (el.getBoundingClientRect().top < vh) el.classList.add("is-visible");
+      });
+    }, 120);
   } else {
-    slideWindows.forEach((el) => el.classList.add("is-visible"));
+    reveals.forEach((el) => el.classList.add("is-visible"));
+    processRail?.classList.add("is-drawn");
   }
 
-  window.addEventListener("scroll", revealInViewport, { passive: true });
-  setTimeout(revealInViewport, 120);
+  /* -------------------------------------------------
+   * Subtle BklitUI-Style Number Roll on Hero Metric
+   * ------------------------------------------------- */
+  if (!prefersReducedMotion) {
+    $$("[data-roll]").forEach((el) => {
+      const target = Number(el.dataset.roll);
+      const suffix = el.dataset.suffix || "";
+      const start = performance.now();
+      const duration = 950;
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      setTimeout(() => requestAnimationFrame(tick), 260);
+    });
+  }
 
   /* -------------------------------------------------
-   * Smooth Anchor Navigation + Immediate Window Reveal
+   * Tactile Magnetic Buttons (Motion.dev / Kokonut Feel)
+   * ------------------------------------------------- */
+  if (finePointer && !prefersReducedMotion) {
+    $$(".btn-magnetic").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.16;
+        const y = (e.clientY - r.top - r.height / 2) * 0.22;
+        btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "translate3d(0, 0, 0)";
+      });
+    });
+  }
+
+  /* -------------------------------------------------
+   * Subtle 3D Micro-Tilt & Gallery Spotlight Sheen
+   * ------------------------------------------------- */
+  if (finePointer && !prefersReducedMotion) {
+    $$(".tilt-card").forEach((card) => {
+      const media = $(".work-media", card);
+      if (!media) return;
+      card.addEventListener("pointermove", (e) => {
+        const r = media.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        const rx = (0.5 - py) * 3.8;
+        const ry = (px - 0.5) * 3.8;
+        media.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+        media.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+        media.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        media.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+      });
+    });
+  }
+
+  /* -------------------------------------------------
+   * Smooth Anchor Navigation & Scroll Spy
    * ------------------------------------------------- */
   const revealSection = (target) => {
-    if (!target) return;
-    target.querySelectorAll(".slide-window").forEach((el) => {
-      el.classList.add("is-visible");
-    });
+    target?.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    if (target?.id === "process") processRail?.classList.add("is-drawn");
   };
 
   $$('a[href^="#"]').forEach((anchor) => {
@@ -106,17 +171,14 @@
       if (!target) return;
       e.preventDefault();
       revealSection(target);
-      if (href === "#top") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      const behavior = prefersReducedMotion ? "auto" : "smooth";
+      if (href === "#top") window.scrollTo({ top: 0, behavior });
+      else target.scrollIntoView({ behavior, block: "start" });
       history.replaceState(null, "", href);
     });
   });
 
-  // Scroll-spy active state for top nav links
-  const navSectionLinks = $$('.nav-links a[href^="#"]');
+  const navSectionLinks = $$('.nav-links a[href^="#"]:not(.btn)');
   const sections = navSectionLinks
     .map((a) => document.querySelector(a.getAttribute("href")))
     .filter(Boolean);
@@ -135,201 +197,323 @@
   updateActiveNav();
 
   /* -------------------------------------------------
-   * Hero Stat Counters
+   * Native <dialog> Light-Dismiss Fallback (Safari)
    * ------------------------------------------------- */
-  const counters = $$("[data-count]");
-  counters.forEach((el) => {
-    const target = Number(el.dataset.count);
-    const suffix = el.dataset.suffix || "";
-    const duration = 1200;
-    const start = performance.now();
-
-    const tick = (now) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = `${Math.round(target * eased)}${suffix}`;
-      if (progress < 1) requestAnimationFrame(tick);
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
     };
-    setTimeout(() => requestAnimationFrame(tick), 420);
-  });
-
-  /* -------------------------------------------------
-   * Interactive Sliding Window Deck (Services)
-   * ------------------------------------------------- */
-  const deckTrack = $("#deckTrack");
-  const deckTabs = $$(".deck-tab");
-  const deckPrev = $("#deckPrev");
-  const deckNext = $("#deckNext");
-  const deckProgressBar = $("#deckProgressBar");
-  const totalSlides = deckTabs.length;
-  let currentSlide = 0;
-
-  const goToSlide = (idx) => {
-    currentSlide = (idx + totalSlides) % totalSlides;
-    if (deckTrack) {
-      deckTrack.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
-    }
-    deckTabs.forEach((tab, i) => {
-      const active = i === currentSlide;
-      tab.classList.toggle("active", active);
-      tab.setAttribute("aria-selected", String(active));
+    $$('dialog[closedby="any"]').forEach((dialog) => {
+      let pressedOutside = false;
+      dialog.addEventListener("pointerdown", (e) => {
+        pressedOutside = isOutside(e, dialog);
+      });
+      dialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && isOutside(e, dialog)) dialog.close();
+      });
     });
-    if (deckProgressBar) {
-      deckProgressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
-    }
-  };
-
-  deckTabs.forEach((tab) => {
-    tab.addEventListener("click", () => goToSlide(Number(tab.dataset.slide)));
-  });
-  deckPrev?.addEventListener("click", () => goToSlide(currentSlide - 1));
-  deckNext?.addEventListener("click", () => goToSlide(currentSlide + 1));
-
-  // Touch swipe support on deck
-  let touchStartX = 0;
-  deckTrack?.addEventListener(
-    "touchstart",
-    (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    },
-    { passive: true }
-  );
-  deckTrack?.addEventListener(
-    "touchend",
-    (e) => {
-      const delta = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(delta) > 45) {
-        goToSlide(delta < 0 ? currentSlide + 1 : currentSlide - 1);
-      }
-    },
-    { passive: true }
-  );
-
-  // Subtle auto-advance until user interacts
-  let deckAuto = setInterval(() => goToSlide(currentSlide + 1), 6500);
-  const stopAuto = () => {
-    clearInterval(deckAuto);
-  };
-  [deckPrev, deckNext, ...deckTabs].forEach((el) => el?.addEventListener("click", stopAuto));
+  }
 
   /* -------------------------------------------------
-   * Work Filter Pills & Project Detail Modal
+   * Capabilities Interactive Ledger + Sliding Bar
+   * ------------------------------------------------- */
+  const capTabs = $$(".cap-tab");
+  const capPanels = $$(".cap-panel");
+  const capIndicator = $("#capIndicator");
+
+  const moveCapIndicator = (tab) => {
+    if (!capIndicator || !tab) return;
+    capIndicator.style.height = `${tab.offsetHeight}px`;
+    capIndicator.style.transform = `translate3d(0, ${tab.offsetTop}px, 0)`;
+  };
+
+  const selectCapability = (idx, focus = false) => {
+    const nextIdx = (idx + capTabs.length) % capTabs.length;
+    capTabs.forEach((tab, i) => {
+      const active = i === nextIdx;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active) {
+        moveCapIndicator(tab);
+        if (focus) tab.focus();
+      }
+    });
+    capPanels.forEach((panel, i) => {
+      panel.hidden = i !== nextIdx;
+    });
+  };
+
+  capTabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectCapability(i));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        selectCapability(i + 1, true);
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        selectCapability(i - 1, true);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        selectCapability(0, true);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        selectCapability(capTabs.length - 1, true);
+      }
+    });
+  });
+
+  /* -------------------------------------------------
+   * Work Filter + Shared-Element Underline Indicator
    * ------------------------------------------------- */
   const filterPills = $$(".filter-pill");
+  const filterIndicator = $("#filterIndicator");
   const workCards = $$(".work-card");
+
+  const moveFilterIndicator = (pill) => {
+    if (!filterIndicator || !pill) return;
+    filterIndicator.style.width = `${pill.offsetWidth}px`;
+    filterIndicator.style.transform = `translate3d(${pill.offsetLeft}px, 0, 0)`;
+  };
 
   filterPills.forEach((pill) => {
     pill.addEventListener("click", () => {
       const filter = pill.dataset.filter;
-      filterPills.forEach((p) => p.classList.toggle("active", p === pill));
+      filterPills.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle("active", active);
+        p.setAttribute("aria-pressed", String(active));
+      });
+      moveFilterIndicator(pill);
+
+      let shownIdx = 0;
       workCards.forEach((card) => {
         const match = filter === "all" || card.dataset.category === filter;
         card.classList.toggle("is-hidden", !match);
-        if (match) card.classList.add("is-visible");
+        card.classList.remove("is-filtering");
+        if (match) {
+          card.classList.add("is-visible");
+          if (!prefersReducedMotion) {
+            void card.offsetWidth;
+            card.style.animationDelay = `${shownIdx * 55}ms`;
+            card.classList.add("is-filtering");
+          }
+          shownIdx++;
+        }
       });
     });
   });
 
+  const syncIndicators = () => {
+    moveFilterIndicator($(".filter-pill.active"));
+    moveCapIndicator($('.cap-tab[aria-selected="true"]'));
+  };
+  window.addEventListener("resize", syncIndicators, { passive: true });
+  requestAnimationFrame(syncIndicators);
+  document.fonts?.ready?.then(syncIndicators);
+
+  /* -------------------------------------------------
+   * Case Study Native Dialog
+   * ------------------------------------------------- */
   const PROJECTS = {
     novapay: {
-      tag: "FINTECH SAAS STORY",
+      tag: "01 / Fintech Product",
       title: "NovaPay Treasury",
-      desc: "Story: A small finance team wanted to stop looking like a boring spreadsheet bank. We imagined a sharp obsidian cockpit with glowing lime cues, interactive ROI cards, and a clean enquiry flow that feels effortless.",
+      service: "Custom Website Development",
+      image: "assets/work-novapay.jpg",
+      alt: "NovaPay Treasury concept on a matte-black laptop resting on travertine limestone",
+      desc: "A finance team tired of looking like a cluttered spreadsheet app. We designed a calm editorial reporting surface grounded in travertine neutrality, crisp typographic hierarchy, and an effortless pricing calculator.",
       metrics: [
-        { val: "Dark UI", label: "Visual Direction" },
-        { val: "Sliding", label: "Motion Style" },
-        { val: "Full-Stack", label: "Lead Capture" },
+        { val: "Editorial", label: "Direction" },
+        { val: "Calculator", label: "Key Feature" },
+        { val: "Full-Stack", label: "Enquiry Flow" },
       ],
     },
     solskin: {
-      tag: "DTC E-COMMERCE STORY",
+      tag: "02 / DTC Commerce",
       title: "Solskin Botanicals",
-      desc: "Story: Skincare brands often drown visitors in popups. We stripped everything back to calm editorial typography, a buttery sliding cart drawer, and warm amber contrast that lets the products breathe.",
+      service: "E-Commerce Store",
+      image: "assets/work-solskin.jpg",
+      alt: "Solskin Botanicals frosted amber serum bottle beside a travertine arch",
+      desc: "Most skincare sites drown visitors in discount popups. We stripped everything back to warm botanical photography, calm product storytelling, and a frictionless mobile-first bag flow.",
       metrics: [
-        { val: "Editorial", label: "Visual Direction" },
-        { val: "Cart Drawer", label: "Key Feature" },
+        { val: "Apothecary", label: "Direction" },
+        { val: "Slide Bag", label: "Key Feature" },
         { val: "Mobile-1st", label: "Responsive" },
       ],
     },
     monolith: {
-      tag: "ARCHITECTURE STORY",
+      tag: "03 / Architecture",
       title: "Monolith Architects",
-      desc: "Story: Architects hate cluttered websites. So we built a museum-like digital gallery where every project window slides open like turning pages in a heavyweight hardcover monograph.",
+      service: "Animated Portfolio / Showcase",
+      image: "assets/work-monolith.jpg",
+      alt: "Monolith Architects concrete and warm oak pavilion interior",
+      desc: "Designed like a printed architectural monograph: generous whitespace, unhurried imagery, sharp hairline captions, and a direct WhatsApp consultation path for prospective clients.",
       metrics: [
-        { val: "Minimal", label: "Visual Direction" },
-        { val: "Gallery", label: "Layout Type" },
-        { val: "WhatsApp", label: "Enquiry Flow" },
+        { val: "Spatial", label: "Direction" },
+        { val: "Gallery", label: "Format" },
+        { val: "WhatsApp", label: "Lead Flow" },
       ],
     },
     pulseai: {
-      tag: "AI WORKSPACE STORY",
+      tag: "04 / Software Launch",
       title: "PulseOS Analytics",
-      desc: "Story: How do you explain a futuristic product before launch day? With kinetic UI mockups that animate right inside the browser, crisp feature windows, and a one-minute waitlist enquiry form.",
+      service: "Custom Website Development",
+      image: "assets/work-pulseos.jpg",
+      alt: "PulseOS Analytics interface on a brushed aluminum studio monitor",
+      desc: "Instead of neon sci-fi tropes, we framed an analytics launch with industrial Dieter Rams restraint: monochrome charts, direct product copy, and a fast structured waitlist intake.",
       metrics: [
-        { val: "Futuristic", label: "Visual Direction" },
+        { val: "Industrial", label: "Direction" },
         { val: "Waitlist", label: "Key Feature" },
-        { val: "60fps", label: "Animations" },
+        { val: "Sub-Second", label: "Performance" },
       ],
     },
     kuro: {
-      tag: "SPECIALTY COFFEE STORY",
+      tag: "05 / Specialty Coffee",
       title: "Kuro Roastery",
-      desc: "Story: Built around the ritual of a morning pour-over. Moody dark-roast palettes, quick flavour-note cards, and a streamlined subscription enquiry experience for coffee lovers.",
+      service: "E-Commerce Store",
+      image: "assets/work-kuro.jpg",
+      alt: "Kuro Roastery pour-over coffee ceremony with matte black kettle",
+      desc: "Built around the quiet ritual of a morning pour-over. Tactile photography, clean roast tasting notes, and a streamlined subscription enquiry experience for regulars.",
       metrics: [
-        { val: "Warm Dark", label: "Visual Direction" },
-        { val: "Storefront", label: "Layout Type" },
-        { val: "Custom", label: "Checkout Flow" },
+        { val: "Tactile", label: "Direction" },
+        { val: "Subscription", label: "Format" },
+        { val: "Razorpay", label: "Checkout Ready" },
       ],
     },
     veloce: {
-      tag: "EV MOBILITY STORY",
+      tag: "06 / Electric Mobility",
       title: "Veloce Mobility",
-      desc: "Story: Electric city bikes deserve a website that actually feels fast. We paired bold neon accents with an interactive spec deck and a quick city-based test-ride booking form.",
+      service: "Brand & UI Design",
+      image: "assets/work-veloce.jpg",
+      alt: "Veloce matte charcoal electric bicycle against a sunlit plaster wall",
+      desc: "Hardware deserves photography with air around it. We paired architectural daylight shots with a concise spec breakdown and a one-screen city test-ride booking form.",
       metrics: [
-        { val: "Bold Neon", label: "Visual Direction" },
-        { val: "Spec Deck", label: "Key Feature" },
-        { val: "Enquiry", label: "Booking Flow" },
+        { val: "Architectural", label: "Direction" },
+        { val: "Spec Sheet", label: "Key Feature" },
+        { val: "Booking", label: "Conversion" },
       ],
     },
   };
 
   const projectModal = $("#projectModal");
+  const modalPhoto = $("#modalPhoto");
   const modalTag = $("#modalTag");
   const modalTitle = $("#modalTitle");
   const modalDesc = $("#modalDesc");
   const modalMetrics = $("#modalMetrics");
   const modalClose = $("#modalClose");
   const modalCta = $("#modalCta");
-
-  const closeModal = (el) => {
-    el?.classList.remove("open");
-    el?.setAttribute("aria-hidden", "true");
-  };
+  let activeProject = null;
 
   workCards.forEach((card) => {
     card.addEventListener("click", () => {
       const data = PROJECTS[card.dataset.project];
-      if (!data) return;
+      if (!data || !projectModal) return;
+      activeProject = data;
+      modalPhoto.src = data.image;
+      modalPhoto.alt = data.alt;
       modalTag.textContent = data.tag;
       modalTitle.textContent = data.title;
       modalDesc.textContent = data.desc;
-      modalMetrics.innerHTML = data.metrics
-        .map((m) => `<div class="mm-box"><strong>${m.val}</strong><span>${m.label}</span></div>`)
-        .join("");
-      projectModal.classList.add("open");
-      projectModal.setAttribute("aria-hidden", "false");
+
+      modalMetrics.textContent = "";
+      data.metrics.forEach((m) => {
+        const box = document.createElement("div");
+        box.className = "mm-box";
+        const strong = document.createElement("strong");
+        strong.textContent = m.val;
+        const span = document.createElement("span");
+        span.textContent = m.label;
+        box.append(strong, span);
+        modalMetrics.append(box);
+      });
+
+      projectModal.showModal();
     });
   });
 
-  modalClose?.addEventListener("click", () => closeModal(projectModal));
-  modalCta?.addEventListener("click", () => closeModal(projectModal));
-  projectModal?.addEventListener("click", (e) => {
-    if (e.target === projectModal) closeModal(projectModal);
+  modalClose?.addEventListener("click", () => projectModal?.close());
+  modalCta?.addEventListener("click", () => {
+    if (activeProject) {
+      const serviceSel = $("#service");
+      const messageEl = $("#message");
+      if (serviceSel && activeProject.service) serviceSel.value = activeProject.service;
+      if (messageEl && !messageEl.value.trim()) {
+        messageEl.value = `Hi Kinetix — I'd love something inspired by the "${activeProject.title}" direction. `;
+        updateCharCount();
+      }
+    }
+    projectModal?.close();
   });
 
   /* -------------------------------------------------
-   * Pre-select Service or Budget from CTA Buttons
+   * Sliding Currency Switcher (USD / INR) + Blur Roll
    * ------------------------------------------------- */
+  const BUDGET_OPTIONS = {
+    USD: {
+      launchpad: { value: "$499 - Launchpad", label: "$499 — Launchpad" },
+      growth: { value: "$1,199 - Growth Studio", label: "$1,199 — Growth Studio" },
+      custom: { value: "$2,400+ - Custom / E-Com", label: "$2,400+ — Custom / E-Com" },
+      unsure: { value: "Not sure yet", label: "Not sure yet" },
+    },
+    INR: {
+      launchpad: { value: "₹41,000 - Launchpad", label: "₹41,000 — Launchpad" },
+      growth: { value: "₹99,000 - Growth Studio", label: "₹99,000 — Growth Studio" },
+      custom: { value: "₹1,99,000+ - Custom / E-Com", label: "₹1,99,000+ — Custom / E-Com" },
+      unsure: { value: "Not sure yet", label: "Not sure yet" },
+    },
+  };
+
+  const currencyToggle = $("#currencyToggle");
+  const currencyButtons = $$(".currency-btn");
+  const priceAmounts = $$(".price-amount");
+  const budgetSelect = $("#budget");
+  const budgetCtas = $$("[data-budget-key]");
+
+  const applyCurrency = (currency) => {
+    const map = BUDGET_OPTIONS[currency] || BUDGET_OPTIONS.USD;
+    currencyToggle?.setAttribute("data-currency", currency);
+    currencyButtons.forEach((btn) => {
+      const active = btn.dataset.currency === currency;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    priceAmounts.forEach((el, i) => {
+      const next = currency === "INR" ? el.dataset.inr : el.dataset.usd;
+      if (el.textContent === next) return;
+      if (prefersReducedMotion) {
+        el.textContent = next;
+        return;
+      }
+      setTimeout(() => {
+        el.classList.add("is-rolling");
+        setTimeout(() => {
+          el.textContent = next;
+          el.classList.remove("is-rolling");
+        }, 170);
+      }, i * 50);
+    });
+
+    budgetCtas.forEach((btn) => {
+      const entry = map[btn.dataset.budgetKey];
+      if (entry) btn.dataset.budget = entry.value;
+    });
+    if (budgetSelect) {
+      Array.from(budgetSelect.options).forEach((opt) => {
+        const entry = map[opt.dataset.key];
+        if (!entry) return;
+        opt.value = entry.value;
+        opt.textContent = entry.label;
+      });
+    }
+  };
+
+  currencyButtons.forEach((btn) => {
+    btn.addEventListener("click", () => applyCurrency(btn.dataset.currency));
+  });
+
   $$("[data-preselect]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const sel = $("#service");
@@ -340,27 +524,16 @@
   $$("[data-budget]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const sel = $("#budget");
-      if (sel) sel.value = btn.dataset.budget;
+      if (sel && btn.dataset.budget) sel.value = btn.dataset.budget;
     });
   });
 
   /* -------------------------------------------------
-   * FAQ Accordion
-   * ------------------------------------------------- */
-  $$(".faq-item").forEach((item) => {
-    const q = $(".faq-q", item);
-    const a = $(".faq-a", item);
-    q?.addEventListener("click", () => {
-      const isOpen = item.classList.toggle("open");
-      q.setAttribute("aria-expanded", String(isOpen));
-      a.style.maxHeight = isOpen ? `${a.scrollHeight}px` : "0px";
-    });
-  });
-
-  /* -------------------------------------------------
-   * Enquiry Form Submission
+   * Enquiry Form & Live Character Counter
    * ------------------------------------------------- */
   const enquiryForm = $("#enquiryForm");
+  const messageInput = $("#message");
+  const messageCount = $("#messageCount");
   const submitBtn = $("#submitBtn");
   const btnLabel = $(".btn-label", submitBtn || document);
   const formError = $("#formError");
@@ -370,18 +543,27 @@
   const successClose = $("#successClose");
   const successDone = $("#successDone");
 
-  const escapeHtml = (str) =>
-    String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  const updateCharCount = () => {
+    if (!messageInput || !messageCount) return;
+    const len = messageInput.value.length;
+    messageCount.textContent = `${len} / 3000`;
+    messageCount.classList.toggle("near-limit", len > 2700);
+  };
+  messageInput?.addEventListener("input", updateCharCount);
+  updateCharCount();
 
-  successClose?.addEventListener("click", () => closeModal(successModal));
-  successDone?.addEventListener("click", () => closeModal(successModal));
-  successModal?.addEventListener("click", (e) => {
-    if (e.target === successModal) closeModal(successModal);
-  });
+  successClose?.addEventListener("click", () => successModal?.close());
+  successDone?.addEventListener("click", () => successModal?.close());
+
+  const appendReceiptRow = (label, value) => {
+    const row = document.createElement("div");
+    const span = document.createElement("span");
+    span.textContent = label;
+    const strong = document.createElement("strong");
+    strong.textContent = String(value || "");
+    row.append(span, strong);
+    receiptBox.append(row);
+  };
 
   enquiryForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -398,13 +580,14 @@
       message: $("#message").value.trim(),
     };
 
+    const digits = payload.phone.replace(/\D/g, "");
     if (payload.name.length < 2) {
       formError.textContent = "Please enter your full name.";
       $("#name").focus();
       return;
     }
-    if (payload.phone.replace(/\D/g, "").length < 7) {
-      formError.textContent = "Please enter a valid phone number.";
+    if (digits.length < 7 || digits.length > 20) {
+      formError.textContent = "Please enter a valid WhatsApp / phone number.";
       $("#phone").focus();
       return;
     }
@@ -414,13 +597,14 @@
       return;
     }
     if (payload.message.length < 5) {
-      formError.textContent = "Please share a quick note about your website project.";
+      formError.textContent = "Please share a quick note about your project.";
       $("#message").focus();
       return;
     }
 
     submitBtn.classList.add("loading");
-    btnLabel.textContent = "Sending Enquiry...";
+    submitBtn.disabled = true;
+    btnLabel.textContent = "Sending brief...";
 
     try {
       const res = await fetch("/api/enquiries", {
@@ -428,36 +612,37 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        formError.textContent = data.error || "Could not submit your enquiry. Please try again.";
+        formError.textContent =
+          data.error || `Could not submit your enquiry (HTTP ${res.status}). Please try again.`;
         return;
       }
 
       const rec = data.enquiry;
       successMsg.textContent = data.email_sent
-        ? "Your enquiry has been saved and our team was notified instantly by email."
-        : "Your enquiry is safely logged in our studio inbox. We’ll contact you within 24 hours.";
+        ? "Your brief has been saved and our team was notified instantly by email."
+        : "Your brief is safely logged in our studio inbox. We’ll respond within 24 hours.";
 
-      receiptBox.innerHTML = `
-        <div><span>Reference ID</span><strong>#${escapeHtml(rec.id)}</strong></div>
-        <div><span>Name</span><strong>${escapeHtml(rec.name)}</strong></div>
-        <div><span>WhatsApp</span><strong>${escapeHtml(rec.phone)}</strong></div>
-        <div><span>Email</span><strong>${escapeHtml(rec.email)}</strong></div>
-        <div><span>Service</span><strong>${escapeHtml(rec.service)}</strong></div>
-        <div><span>Budget</span><strong>${escapeHtml(rec.budget)}</strong></div>
-      `;
+      receiptBox.textContent = "";
+      appendReceiptRow("Reference", `#${rec.id}`);
+      appendReceiptRow("Name", rec.name);
+      appendReceiptRow("WhatsApp", rec.phone);
+      appendReceiptRow("Email", rec.email);
+      appendReceiptRow("Service", rec.service);
+      appendReceiptRow("Budget", rec.budget);
 
       enquiryForm.reset();
-      successModal.classList.add("open");
-      successModal.setAttribute("aria-hidden", "false");
-    } catch (err) {
+      updateCharCount();
+      successModal?.showModal();
+    } catch {
       formError.textContent =
-        "Unable to reach the server. Make sure `python server.py` is running and reload this page.";
+        "Unable to reach the server. Please verify the backend is running and try again.";
     } finally {
       submitBtn.classList.remove("loading");
-      btnLabel.textContent = "Send Project Enquiry";
+      submitBtn.disabled = false;
+      btnLabel.textContent = "Send project brief";
     }
   });
 })();
