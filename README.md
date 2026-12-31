@@ -32,3 +32,19 @@ $env:SMTP_PASS = "your-google-app-password"
 $env:NOTIFY_TO = "your-email@gmail.com"
 python server.py
 ```
+
+## Daily Upstream Sync (For Forks)
+
+This repository includes a fast-forward sync script ([`scripts/sync-upstream.sh`](scripts/sync-upstream.sh)) and a daily GitHub Actions workflow ([`.github/workflows/sync-upstream.yml`](.github/workflows/sync-upstream.yml)):
+
+- **GitHub Actions (automatic):** Runs every day at `00:00 UTC` (`05:30 IST`) and supports manual runs from the **Actions** tab. It is guarded to run **only on forks**, so it safely skips on `sabs0101/kinetix-web-studio`.
+  - If an upstream commit modifies files inside `.github/workflows/`, GitHub requires a PAT with `workflow` scope instead of the default `GITHUB_TOKEN`.
+- **Local cron (manual machine):**
+  ```bash
+  # Test without making changes
+  ./scripts/sync-upstream.sh --dry-run
+
+  # Example crontab entry (daily at 09:00 local time)
+  0 9 * * * /path/to/kinetix-web-studio/scripts/sync-upstream.sh >> /tmp/kinetix-sync.log 2>&1
+  ```
+
